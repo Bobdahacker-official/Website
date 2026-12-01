@@ -178,8 +178,7 @@ function policyPage(page) {
     <section class="panel flow"><h2>Checkout and order tracking</h2><p>For card payments, 3D Pay opens a pop-up and charges your card for the total shown at checkout.</p><p>Use your order reference to track delivery and see driver updates.</p></section>
     <section class="panel flow"><h2>Product materials</h2><p>Product names, images, and specifications identify the corresponding products. Product photography is credited to its source on the product pages.</p></section>`
     : `
-    <section class="panel flow"><h2>Information entered at checkout</h2><p>The checkout form processes your name, email, and shipping details in your browser. The saved order includes the destination town or city, delivery selection, items, totals, date, and order reference. Your name, email, street address, and postcode are not stored by 3DNow. 3D Pay has no card fields.</p></section>
-    <section class="panel flow"><h2>Browser storage</h2><p>3DNow stores your basket, wishlist, and up to 20 recent orders in this browser. These records let you continue shopping and look up earlier orders on the same browser. Clear this site’s data in your browser settings to remove them.</p></section>
+    <section class="panel flow"><h2>Card payments</h2><p>For card payments, 3D Pay charges your card for the total shown at checkout.</p></section>
     <section class="panel flow"><h2>Hosting and fonts</h2><p>GitHub Pages hosts 3DNow and Google Fonts serves its typefaces. Their servers receive ordinary web request information when your browser requests pages or fonts. 3DNow does not include analytics, advertising trackers, or a customer account system.</p><p>If you contact us, the information you choose to share can be used to respond to your request.</p></section>`;
   return `<section class="page narrow flow">${navCrumbs(title)}<h1>${title}</h1><p class="muted">Updated 1 December 2026</p>${content}${contact}</section>`;
 }
