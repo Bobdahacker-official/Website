@@ -175,7 +175,7 @@ function policyPage(page) {
   const title = terms ? 'Terms of service' : 'Privacy policy';
   const content = terms ? `
     <section class="panel flow"><h2>Using 3DNow</h2><p>You can browse the catalogue, build a kit, compare printers, save products, and use checkout and tracking. Prices are displayed in pounds sterling. Check product specifications and compatibility before using a printer or accessory.</p></section>
-    <section class="panel flow"><h2>Checkout and order tracking</h2><p>3D Pay approves checkout in your browser and creates a local order reference. Checkout does not charge you or send a fulfilment request. Delivery options, tracking milestones, and driver updates are part of the browser-based order experience.</p><p>A confirmation records your order in this browser. It does not create a purchase contract or a shipment.</p></section>
+    <section class="panel flow"><h2>Checkout and order tracking</h2><p>For card payments, 3D Pay opens a pop-up and charges your card for the total shown at checkout.</p><p>Use your order reference to track delivery and see driver updates.</p></section>
     <section class="panel flow"><h2>Product materials</h2><p>Product names, images, and specifications identify the corresponding products. Product photography is credited to its source on the product pages.</p></section>`
     : `
     <section class="panel flow"><h2>Information entered at checkout</h2><p>The checkout form processes your name, email, and shipping details in your browser. The saved order includes the destination town or city, delivery selection, items, totals, date, and order reference. Your name, email, street address, and postcode are not stored by 3DNow. 3D Pay has no card fields.</p></section>
