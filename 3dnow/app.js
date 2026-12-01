@@ -4,14 +4,18 @@ const products = [
   { id: 'xl', name: 'Original Prusa XL', category: 'printers', price: 189900, badge: 'Large format', line: 'Single toolhead · 360 × 360 × 360 mm', description: 'A large-format printer for full-size prototypes, props and production runs. Start with one Nextruder and expand the toolchanger as your projects grow.', specs: {'Build volume': '360 × 360 × 360 mm', 'Toolheads included': '1', 'Toolhead capacity': 'Up to 5', 'Heated bed': 'Segmented'}, source: 'original-prusa-xl-assembled-single-toolhead-3d-printer' },
   { id: 'pla', name: 'Prusament PLA Orange', category: 'filament', price: 2690, line: '1.75 mm · 1 kg spool', description: 'A bright orange PLA for display pieces, prototypes and everyday prints. The material prints at relatively low temperatures and comes wound on a one-kilogram spool.', specs: {'Material': 'PLA', 'Colour': 'Prusa Orange', 'Diameter': '1.75 mm', 'Net weight': '1 kg'}, source: 'prusament-pla-prusa-orange-1kg' },
   { id: 'petg', name: 'Prusament PETG Orange', category: 'filament', price: 2790, line: '1.75 mm · 1 kg spool', description: 'A tough filament with a glossy finish for practical parts, fixtures and workshop organisers.', specs: {'Material': 'PETG', 'Colour': 'Prusa Orange', 'Diameter': '1.75 mm', 'Net weight': '1 kg'}, source: 'prusament-petg-prusa-orange-1kg' },
-  { id: 'nozzle', name: 'Prusa Brass Nozzle', category: 'parts', price: 1790, line: '0.4 mm · Nextruder', description: 'A 0.4 mm brass replacement nozzle for everyday printing with non-abrasive filament. The one-piece design fits compatible Nextruder hotends.', specs: {'Material': 'Brass', 'Diameter': '0.4 mm', 'Hotend': 'Nextruder'}, source: 'prusa-nozzle-brass-0-4-mm' }
+  { id: 'nozzle', name: 'Prusa Brass Nozzle', category: 'parts', price: 1790, line: '0.4 mm · Nextruder', description: 'A 0.4 mm brass replacement nozzle for everyday printing with non-abrasive filament. The one-piece design fits compatible Nextruder hotends.', specs: {'Material': 'Brass', 'Diameter': '0.4 mm', 'Hotend': 'Nextruder'}, source: 'prusa-nozzle-brass-0-4-mm' },
+  { id: 'core-l', name: 'Prusa CORE One L+', category: 'printers', price: 149900, badge: 'Enclosed', line: 'Large CoreXY · 300 × 300 × 330 mm', description: 'A larger enclosed CoreXY printer with an actively heated chamber for roomy builds and a wider range of materials.', specs: {'Build volume': '300 × 300 × 330 mm', 'Motion system': 'CoreXY', 'Chamber': 'Actively heated', 'Assembly': 'Assembled'}, source: 'prusa-core-one-l' },
+  { id: 'mk4s-kit', name: 'Original Prusa MK4S Kit', category: 'printers', price: 62900, line: 'DIY kit · 250 × 210 × 220 mm', description: 'Build the MK4S from the frame up. This kit includes the parts to assemble an open-frame MK4S with automatic first-layer calibration.', specs: {'Build volume': '250 × 210 × 220 mm', 'Nozzle': '0.4 mm high-flow', 'Filament diameter': '1.75 mm', 'Assembly': 'Kit'}, source: 'original-prusa-mk4s-3d-printer-kit' },
+  { id: 'pla-white', name: 'Prusament PLA Pristine White', category: 'filament', price: 2690, line: '1.75 mm · 1 kg spool', description: 'A clean white PLA for prototypes, desk accessories and models that will be painted.', specs: {'Material': 'PLA', 'Colour': 'Pristine White', 'Diameter': '1.75 mm', 'Net weight': '1 kg'}, source: 'prusament-pla-pristine-white-1kg' },
+  { id: 'petg-black', name: 'Prusament PETG Jet Black', category: 'filament', price: 2790, line: '1.75 mm · 1 kg spool', description: 'Glossy black PETG for practical parts, cases and fixtures.', specs: {'Material': 'PETG', 'Colour': 'Jet Black', 'Diameter': '1.75 mm', 'Net weight': '1 kg'}, source: 'prusament-petg-jet-black-1kg' },
+  { id: 'sheet', name: 'Prusa Smooth PEI Sheet', category: 'parts', price: 2990, line: 'Double-sided · MK4S / CORE One', description: 'A flexible spring steel sheet with a smooth PEI printing surface on both sides. A good match for everyday PLA prints.', specs: {'Surface': 'Smooth PEI', 'Coating': 'Double-sided', 'Compatibility': 'MK4S, CORE One+'}, source: 'spring-steel-sheet-with-smooth-double-sided-pei' }
 ];
 
 const categories = {all: 'All products', printers: '3D printers', filament: 'Filament', parts: 'Parts'};
 const delivery = {standard: {name: 'Standard delivery', duration: '2–4 business days'}, express: {name: 'Express delivery', duration: '1–2 business days'}};
 const main = document.querySelector('main');
 const basket = document.querySelector('#basket');
-const welcome = document.querySelector('#welcome');
 const searchToggle = document.querySelector('#search-toggle');
 const searchForm = document.querySelector('#search-form');
 const toast = document.querySelector('#toast');
@@ -19,6 +23,7 @@ const money = new Intl.NumberFormat('en-GB', {style: 'currency', currency: 'GBP'
 const localDate = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'short', year: 'numeric'});
 const key = '3dnow-v1:';
 let cart = read('basket', {});
+let wishlist = read('wishlist', []);
 let orderHistory = read('orders', []);
 let toastTimer;
 let trackingTimer;
@@ -75,10 +80,10 @@ function navCrumbs(last, middle = '') {
 }
 function card(product) {
   return `<article class="card">
-    <a class="card-photo" href="#product/${product.id}" aria-label="View ${product.name}">
+    <div class="card-media"><a class="card-photo" href="#product/${product.id}" aria-label="View ${product.name}">
       ${product.badge ? `<span class="badge">${product.badge}</span>` : ''}
       ${photo(product, 'loading="lazy"')}
-    </a>
+    </a>${wishlistButton(product)}</div>
     <div class="card-info">
       <p class="meta">${categories[product.category]}</p>
       <h3><a href="#product/${product.id}">${product.name}</a></h3>
@@ -92,7 +97,7 @@ function catalog(title, description, results, active = 'all') {
   return `<section class="catalog" id="catalog" aria-labelledby="catalog-title">
     <div class="catalog-head">
       <div><h2 id="catalog-title">${title}</h2><p>${description}</p></div>
-      <div class="filters" aria-label="Filter products">${Object.entries(categories).map(([id, name]) => `<a class="filter ${id === active ? 'active' : ''}" ${id === active ? 'aria-current="page"' : ''} href="#shop/${id}">${id === 'all' ? 'All products' : name}</a>`).join('')}</div>
+      ${active === null ? '' : `<div class="filters" aria-label="Filter products">${Object.entries(categories).map(([id, name]) => `<a class="filter ${id === active ? 'active' : ''}" ${id === active ? 'aria-current="page"' : ''} href="#shop/${id}">${id === 'all' ? 'All products' : name}</a>`).join('')}</div>`}
     </div>
     ${results.length ? `<div class="product-grid">${results.map(card).join('')}</div>` : '<div class="panel">No products match that search. Try a model name or a category.</div>'}
   </section>`;
@@ -113,7 +118,9 @@ function home() {
   <div class="service-strip">
     <a href="#shipping">${icon('truck')} UK delivery</a><a href="#track">${icon('cube')} Order tracking</a><a href="#about">${icon('shield')} 3D Pay checkout</a>
   </div>
-  ${catalog('Shop the collection', 'Find your next machine or restock your workbench.', products)}`;
+  ${catalog('Shop the collection', 'Find your next machine or restock your workbench.', products.slice(0, 8))}
+  <section class="projects-home flow"><div class="catalog-head"><div><h2>Shop by project</h2><p>Find a printer and materials for what you want to make.</p></div><a class="button secondary" href="#projects">All projects</a></div>
+  ${projectCards()}</section>`;
 }
 function productPage(product) {
   return `<section class="page">
@@ -130,7 +137,9 @@ function productPage(product) {
         <div class="actions">
           <button class="button primary" data-add="${product.id}" data-open-basket>${icon('bag')} Add to basket</button>
           <button class="button secondary" data-buy="${product.id}">Buy now</button>
+          ${wishlistButton(product)}
         </div>
+        ${product.category === 'printers' ? `<p><a class="text-link" href="#compare/${product.id}">Compare with other printers</a></p>` : ''}
         <h2>Specifications</h2>
         <dl class="specs">${Object.entries(product.specs).map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
         <p class="meta">Product photography and specifications from <a class="text-link" href="https://www.prusa3d.com/product/${product.source}/">Prusa Research</a>.</p>
@@ -197,6 +206,7 @@ function checkout() {
         <div id="checkout-items">${orderRows(lines)}</div>
         <div id="checkout-total" aria-live="polite">${summary(total, shippingCost('standard', total))}</div>
         <button class="button primary wide" type="submit">${icon('bolt')} Place order with 3D Pay</button>
+        <p class="meta">Read our <a class="text-link" href="#terms" target="_blank" rel="noopener">Terms of service</a> and <a class="text-link" href="#privacy" target="_blank" rel="noopener">Privacy policy</a>.</p>
       </aside>
     </form>
   </section>`;
@@ -234,28 +244,51 @@ function confirmation(order) {
     <div class="panel flow"><h2>Order summary</h2><div>${orderRows(order.lines)}</div>${summary(order.total, order.shipping)}</div>
   </section>`;
 }
-function trackingProgress(order) {
-  const steps = [
-    ['Order confirmed', '3D Pay approved your order.', 0],
-    ['Packed', 'Your items have been packed at the dispatch hub.', 20],
-    ['In transit', 'Your parcel is on its way to the local depot.', 55],
-    ['Out for delivery', 'Your driver has collected the parcel from the depot.', 95],
-    ['Delivered', 'Your parcel has arrived at its destination.', 165]
-  ];
+const trackingSteps = [
+  {title: 'Order confirmed', description: '3D Pay approved your order.', driver: 'Waiting for dispatch', after: 0},
+  {title: 'Packed', description: 'Your items have been packed at the dispatch hub.', driver: 'Waiting for collection', after: 20},
+  {title: 'In transit', description: 'Your parcel is on its way to the local depot.', driver: 'Heading to the local depot', after: 55},
+  {title: 'Out for delivery', description: 'Your driver has collected the parcel from the depot.', driver: 'Three stops before yours', after: 95},
+  {title: 'You’re next', description: 'Your driver is on their way to your address.', driver: 'Your stop is next', after: 130},
+  {title: 'Delivered', description: 'Your parcel has arrived at its destination.', driver: 'Delivery completed', after: 165}
+];
+
+function trackingStage(order) {
   const elapsed = (Date.now() - order.date) / 1000;
-  return `<ol class="timeline">${steps.map(([title, description, after]) => `<li class="${elapsed >= after ? 'done' : ''}"><span class="step" aria-hidden="true">${elapsed >= after ? icon('check') : '·'}</span><div><strong>${title}</strong><small>${elapsed >= after ? description : 'Pending'}</small></div></li>`).join('')}</ol>`;
+  return Math.max(0, trackingSteps.findLastIndex(step => elapsed >= step.after));
+}
+function deliveryWindow(order) {
+  const day = new Date(order.date);
+  let workingDays = order.method === 'express' ? 1 : 3;
+  while (workingDays > 0) {
+    day.setDate(day.getDate() + 1);
+    if (day.getDay() !== 0 && day.getDay() !== 6) workingDays--;
+  }
+  const date = new Intl.DateTimeFormat('en-GB', {weekday: 'long', day: 'numeric', month: 'long'}).format(day);
+  return `${date}, ${order.method === 'express' ? '10am to noon' : '1pm to 4pm'} UK time`;
+}
+function trackingProgress(stage) {
+  return `<div class="tracking-status" role="status"><strong>${trackingSteps[stage].title}</strong><span>${trackingSteps[stage].description}</span></div>
+    <ol class="timeline">${trackingSteps.map((step, index) => `<li class="${index <= stage ? 'done' : ''}" ${index === stage ? 'aria-current="step"' : ''}><span class="step" aria-hidden="true">${index <= stage ? icon('check') : '·'}</span><div><strong>${step.title}</strong><small>${index <= stage ? step.description : 'Pending'}</small></div></li>`).join('')}</ol>`;
+}
+function driverUpdate(stage) {
+  return `<span class="badge">${trackingSteps[stage].driver}</span>`;
 }
 function tracking(order, requestedId = '') {
-  if (order) return `<section class="page narrow flow">
-    ${navCrumbs('Track order')}<h1>Track order</h1>
-    <div class="panel flow">
-      <span class="eyebrow">${icon('truck')} Layerline Delivery</span><h2>${order.id}</h2>
-      <p>${delivery[order.method].name} to ${escapeHTML(order.city)} · ${delivery[order.method].duration}</p>
-      <div id="tracking-progress">${trackingProgress(order)}</div>
-    </div>
-    <div class="panel flow"><h2>Your driver</h2><p><strong>Jamie R.</strong><br>Layerline Delivery · Vehicle 3DN-14</p><p class="meta">This parcel is assigned to the local delivery route for ${escapeHTML(order.city)}.</p></div>
-    <div class="actions"><a class="button secondary" href="#track">Look up another order</a><a class="button dark" href="#confirmation/${order.id}">View order summary</a></div>
-  </section>`;
+  if (order) {
+    const stage = trackingStage(order);
+    return `<section class="page narrow flow">
+      ${navCrumbs('Track order')}<h1>Track order</h1>
+      <div class="panel flow">
+        <span class="eyebrow">${icon('truck')} Layerline Delivery</span><h2>${order.id}</h2>
+        <p>${delivery[order.method].name} to ${escapeHTML(order.city)} · ${delivery[order.method].duration}</p>
+        <div class="delivery-window"><strong>Delivery window</strong><span>${deliveryWindow(order)}</span></div>
+        <div id="tracking-progress">${trackingProgress(stage)}</div>
+      </div>
+      <div class="panel flow"><h2>Your driver</h2><p><strong>Jamie R.</strong><br>Layerline Delivery · Vehicle 3DN-14</p><div id="driver-update">${driverUpdate(stage)}</div></div>
+      <div class="actions"><a class="button secondary" href="#track">Look up another order</a><a class="button dark" href="#confirmation/${order.id}">View order summary</a></div>
+    </section>`;
+  }
   return `<section class="page narrow flow">
     ${navCrumbs('Track order')}<h1>Track order</h1>
     <form id="tracking-form" class="panel flow">
@@ -326,11 +359,40 @@ function render({initial = false} = {}) {
     case 'track':
       title = 'Track order';
       content = tracking(order, value);
-      if (order) trackingTimer = setInterval(() => {
-        const progress = document.querySelector('#tracking-progress');
-        if (progress) progress.innerHTML = trackingProgress(order);
-        if (Date.now() - order.date >= 165000) clearInterval(trackingTimer);
-      }, 5000);
+      if (order) {
+        let stage = trackingStage(order);
+        if (stage < trackingSteps.length - 1) trackingTimer = setInterval(() => {
+          const next = trackingStage(order);
+          if (next === stage) return;
+          stage = next;
+          document.querySelector('#tracking-progress').innerHTML = trackingProgress(stage);
+          document.querySelector('#driver-update').innerHTML = driverUpdate(stage);
+          if (stage === trackingSteps.length - 1) clearInterval(trackingTimer);
+        }, 3000);
+      }
+      break;
+    case 'projects': {
+      const project = projects.find(entry => entry.id === value);
+      title = project?.name || 'Shop by project';
+      content = projectPage(project);
+      break;
+    }
+    case 'kit':
+      title = 'Build a starter kit';
+      content = kitPage(value);
+      break;
+    case 'compare':
+      title = 'Compare printers';
+      content = comparePage(value);
+      break;
+    case 'wishlist':
+      title = 'Wishlist';
+      content = wishlistPage();
+      break;
+    case 'terms':
+    case 'privacy':
+      title = page === 'terms' ? 'Terms of service' : 'Privacy policy';
+      content = policyPage(page);
       break;
     case 'shipping':
       title = 'Shipping information';
@@ -346,7 +408,7 @@ function render({initial = false} = {}) {
   main.innerHTML = content;
   document.title = title ? `${title} | 3DNow` : '3DNow | 3D printers, filament and parts';
   document.querySelectorAll('.header nav a').forEach(link => {
-    if (link.hash === location.hash) link.setAttribute('aria-current', 'page');
+    if (link.hash === location.hash || location.hash.startsWith(link.hash + '/')) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
   if (!initial) {
@@ -365,6 +427,11 @@ searchToggle.addEventListener('click', () => {
   if (!searchForm.hidden) document.querySelector('#query').focus();
 });
 document.addEventListener('click', event => {
+  const save = event.target.closest('[data-save]');
+  if (save) {
+    changeWishlist(save.dataset.save);
+    return;
+  }
   const close = event.target.closest('[data-close-basket]');
   if (close) basket.close();
   const trigger = event.target.closest('[data-add], [data-buy], [data-quantity], [data-remove], [data-fill-address]');
@@ -418,6 +485,20 @@ document.addEventListener('submit', event => {
       searchToggle.setAttribute('aria-expanded', 'false');
       break;
     }
+    case 'kit-form': {
+      event.preventDefault();
+      const {printer, project} = event.target.elements;
+      const kit = kitProducts(printer.value, project.value);
+      if (kit.some(product => cart[product.id] >= 99)) {
+        showToast('Your basket has reached the quantity limit for an item in this kit');
+        break;
+      }
+      for (const product of kit) cart[product.id] = (cart[product.id] || 0) + 1;
+      write('basket', cart);
+      updateCart();
+      basket.showModal();
+      break;
+    }
     case 'checkout-form':
       event.preventDefault();
       placeOrder(event.target);
@@ -431,7 +512,5 @@ document.addEventListener('submit', event => {
   }
 });
 window.addEventListener('hashchange', () => render());
-welcome.addEventListener('close', () => write('welcomeSeen', true));
 updateCart();
 render({initial: true});
-if (!read('welcomeSeen', false)) welcome.showModal();

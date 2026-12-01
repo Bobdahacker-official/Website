@@ -36,8 +36,8 @@ h3 { font-size: 1.25rem; }
 .logo { width: fit-content; display: inline-flex; align-items: center; gap: .55rem; font-size: 1.75rem; font-weight: 700; white-space: nowrap; }
 .logo-mark { width: 38px; height: 38px; display: inline-grid; place-items: center; color: #fff; background: var(--accent); border-radius: 9px; font-size: 1.15rem; flex: none; }
 .accent { color: var(--accent); }
-.header nav, .header-actions { display: flex; gap: clamp(12px,2.5vw,36px); align-items: center; font-size: .9375rem; font-weight: 700; }
-.header-actions { justify-self: end; gap: 16px; }
+.header nav, .header-actions { display: flex; gap: clamp(10px,1.8vw,22px); align-items: center; font-size: .9375rem; font-weight: 700; }
+.header-actions { justify-self: end; gap: 8px; }
 nav a:hover, nav a[aria-current="page"], .header-track:hover, .footer a:hover, .text-link:hover { color: var(--accent); }
 .icon-button, .basket-button { background: transparent; border: 0; color: var(--ink); min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; border-radius: 9px; padding: 0 10px; }
 .icon-button:hover, .basket-button:hover { background: #f1ede9; }
@@ -139,11 +139,6 @@ input[type=radio] { accent-color: var(--accent); }
 .remove { padding: 0; background: transparent; border: 0; color: var(--muted); text-decoration: underline; font-size: .875rem; }
 dialog { color: var(--ink); background: var(--paper); border: 1px solid var(--line); box-shadow: 0 20px 90px #24191039; }
 dialog::backdrop { background: #20161064; }
-.welcome { width: min(400px,calc(100% - 32px)); margin: auto auto 24px max(16px, calc((100vw - 1280px) / 2)); border-radius: 15px; padding: 21px; }
-.welcome::backdrop { background: #20161040; }
-.welcome-heading { display: flex; gap: 10px; align-items: center; }
-.welcome h2 { font-size: 1.55rem; }
-.welcome p { margin: 11px 0 15px; color: var(--muted); }
 .basket { margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; width: min(100%, 455px); max-width: 100%; padding: 23px; border: 0; overflow-y: auto; }
 .drawer-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 17px; }
 .drawer-heading h2 { font-size: 2rem; }
@@ -165,10 +160,13 @@ details p { margin-top: 7px; color: var(--muted); }
   .product-grid { grid-template-columns: repeat(3,minmax(0, 1fr)); }
   .catalog-head { align-items: start; flex-direction: column; }
 }
+@media (max-width: 800px) {
+  .header-inner { grid-template-columns: 1fr auto; gap: 0; padding-top: 8px; }
+  .header nav { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; padding: 10px 2px; gap: 8px; flex-wrap: wrap; }
+}
 @media (max-width: 620px) {
   .wrap { width: calc(100% - 28px); }
-  .header-inner { grid-template-columns: 1fr auto; gap: 0; padding-top: 8px; }
-  .header nav { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; padding: 10px 2px; gap: 8px; }
+  .header nav { font-size: .875rem; }
   .logo { font-size: 1.55rem; }
   .logo-mark { width: 34px; height: 34px; }
   .hero { grid-template-columns: 1fr; margin-top: 15px; }
@@ -192,4 +190,42 @@ details p { margin-top: 7px; color: var(--muted); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}
+
+.card-media { position: relative; }
+.save-product { display: inline-grid; place-items: center; width: 42px; height: 42px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 8px; flex: none; }
+.card-media .save-product { position: absolute; inset: 9px 9px auto auto; width: 36px; height: 36px; }
+.save-product:hover, .save-product[aria-pressed="true"] { color: var(--accent); border-color: #edb7a4; background: #fff5ef; }
+.save-product[aria-pressed="true"] .icon { fill: currentColor; }
+.detail-info .save-product { height: 46px; width: 46px; }
+.projects-home { margin: 0 0 64px; }
+.projects-home .catalog-head { margin: 0; align-items: start; }
+.project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+.project-card { overflow: hidden; background: var(--paper); border: 1px solid var(--line); border-radius: 13px; }
+.project-card > div { padding: 16px; }
+.project-card p { color: var(--muted); margin-top: 8px; }
+.project-card a:hover { color: var(--accent); }
+.project-photo { display: block; overflow: hidden; }
+.project-photo img { width: 100%; height: auto; aspect-ratio: 4 / 2.7; object-fit: cover; transition: transform .2s; }
+.project-photo:hover img { transform: scale(1.04); }
+.project-feature { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(20px, 5vw, 55px); border: 1px solid var(--line); border-radius: 15px; padding: clamp(17px, 4vw, 40px); background: var(--paper); }
+.project-feature img { width: 100%; height: auto; border-radius: 8px; }
+.project-feature + .catalog { margin: 18px 0 0; }
+.compare-selects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+.compare-scroll { overflow-x: auto; }
+.compare-table { width: 100%; border-collapse: collapse; text-align: left; }
+.compare-table th, .compare-table td { padding: 12px; border-bottom: 1px solid var(--line); min-width: 150px; vertical-align: top; }
+.compare-table thead th { vertical-align: bottom; }
+.compare-table thead img { width: 100%; max-width: 140px; height: 114px; object-fit: contain; margin-bottom: 10px; }
+.compare-table tbody th { background: #faf7f4; }
+.compare-table tr:last-child > * { border-bottom: 0; }
+.delivery-window, .tracking-status { display: grid; gap: 3px; padding: 12px 15px; border-radius: 8px; background: #fff3eb; }
+.tracking-status { margin-bottom: 8px; background: #eef7f0; color: #225633; }
+.footer-links { flex: 1; justify-content: center; }
+@media (max-width: 620px) {
+  .project-grid, .project-feature, .compare-selects { grid-template-columns: 1fr; }
+  .project-feature > img { order: -1; }
+  .project-photo img { aspect-ratio: 4 / 2.5; }
+  .footer-links { flex: 1 0 100%; justify-content: start; }
+  .compare-table th, .compare-table td { min-width: 130px; }
 }

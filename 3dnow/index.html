@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="shop-tools.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -24,6 +25,7 @@
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.6 20 6v5.5c0 4.4-3.4 7.5-8 10-4.6-2.5-8-5.6-8-10V6l8-3.4Z M8.5 12l2.3 2.3 4.7-4.7"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 8.7c0 4-4.4 6.9-8.8 10.5-4.4-3.6-8.8-6.5-8.8-10.5 0-2.8 2.2-4.8 4.9-4.8 1.6 0 3 .8 3.9 2 1-1.2 2.3-2 3.9-2 2.7 0 4.9 2 4.9 4.8Z"/></symbol>
     <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4m.1 3h.01"/></symbol>
   </svg>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,10 +34,11 @@
     <div class="wrap header-inner">
       <a class="logo" href="#" aria-label="3DNow home"><span class="logo-mark"><svg class="icon"><use href="#i-cube"/></svg></span><span>3D<span class="accent">Now</span></span></a>
       <nav aria-label="Main navigation">
-        <a href="#shop/printers">3D printers</a><a href="#shop/filament">Filament</a><a href="#shop/parts">Parts</a>
+        <a href="#shop/printers">3D printers</a><a href="#shop/filament">Filament</a><a href="#shop/parts">Parts</a><a href="#projects">Projects</a><a href="#kit">Starter kits</a><a href="#compare">Compare</a>
       </nav>
       <div class="header-actions">
         <button class="icon-button" type="button" id="search-toggle" aria-label="Search" aria-expanded="false"><svg class="icon"><use href="#i-search"/></svg></button>
+        <a class="icon-button" href="#wishlist" aria-label="Wishlist"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></a>
         <a class="header-track" href="#track">Track order</a>
         <button class="basket-button" type="button" id="basket-open" aria-label="Open basket"><svg class="icon"><use href="#i-bag"/></svg><span id="basket-count">0</span></button>
       </div>
@@ -46,15 +49,10 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <a class="logo" href="#"><span class="logo-mark"><svg class="icon"><use href="#i-cube"/></svg></span><span>3D<span class="accent">Now</span></span></a>
-      <div class="footer-links"><a href="#shop/all">Shop</a><a href="#shipping">Shipping information</a><a href="#track">Track order</a><a href="#about">About 3DNow</a></div>
+      <div class="footer-links"><a href="#shop/all">Shop</a><a href="#shipping">Shipping information</a><a href="#track">Track order</a><a href="#about">About 3DNow</a><a href="#terms">Terms of service</a><a href="#privacy">Privacy policy</a></div>
       <p>© 2026 3DNow</p>
     </div>
   </footer>
-  <dialog id="welcome" class="welcome" aria-labelledby="welcome-title" aria-describedby="welcome-copy">
-    <div class="welcome-heading"><span class="logo-mark"><svg class="icon"><use href="#i-cube"/></svg></span><h2 id="welcome-title">Welcome to 3DNow</h2></div>
-    <p id="welcome-copy">This is a fake website. Do not enter any real card details.</p>
-    <form method="dialog"><button class="button primary">Start shopping</button></form>
-  </dialog>
   <dialog id="basket" class="basket" aria-labelledby="basket-title">
     <div class="drawer-heading"><h2 id="basket-title">Your basket</h2><button class="icon-button" id="basket-close" type="button" aria-label="Close basket"><svg class="icon"><use href="#i-close"/></svg></button></div>
     <div id="basket-content"></div>
