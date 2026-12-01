@@ -22,9 +22,12 @@ const toast = document.querySelector('#toast');
 const money = new Intl.NumberFormat('en-GB', {style: 'currency', currency: 'GBP'});
 const localDate = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'short', year: 'numeric'});
 const key = '3dnow-v1:';
+const homeIntro = main.querySelector('#home-intro')?.innerHTML ?? '';
 let cart = read('basket', {});
-let wishlist = read('wishlist', []);
-let orderHistory = read('orders', []);
+const savedWishlist = read('wishlist', []);
+let wishlist = Array.isArray(savedWishlist) ? savedWishlist : [];
+const savedOrders = read('orders', []);
+let orderHistory = Array.isArray(savedOrders) ? savedOrders.filter(order => order && typeof order.id === 'string') : [];
 let toastTimer;
 let trackingTimer;
 
@@ -103,21 +106,7 @@ function catalog(title, description, results, active = 'all') {
   </section>`;
 }
 function home() {
-  return `<section class="hero" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <span class="eyebrow">${icon('bolt')} The 3D printing store</span>
-      <h1 id="hero-title">Make it<br><span class="accent">real.</span></h1>
-      <p>3D printers, filament and parts for whatever you’re making next.</p>
-      <div class="actions"><a class="button primary" href="#shop/printers">Shop 3D printers</a><a class="button secondary" href="#shop/filament">Explore filament</a></div>
-    </div>
-    <a class="hero-visual" href="#product/core-one" aria-label="View Prusa CORE One+ Kit">
-      ${photo(products[0], 'fetchpriority="high"')}
-      <span class="hero-caption"><strong>Prusa CORE One+ Kit</strong><span>${price(products[0].price)}</span></span>
-    </a>
-  </section>
-  <div class="service-strip">
-    <a href="#shipping">${icon('truck')} UK delivery</a><a href="#track">${icon('cube')} Order tracking</a><a href="#about">${icon('shield')} 3D Pay checkout</a>
-  </div>
+  return `${homeIntro}
   ${catalog('Shop the collection', 'Find your next machine or restock your workbench.', products.slice(0, 8))}
   <section class="projects-home flow"><div class="catalog-head"><div><h2>Shop by project</h2><p>Find a printer and materials for what you want to make.</p></div><a class="button secondary" href="#projects">All projects</a></div>
   ${projectCards()}</section>`;
@@ -406,6 +395,8 @@ function render({initial = false} = {}) {
       content = home();
   }
   main.innerHTML = content;
+  const heroPrice = main.querySelector('[data-hero-price]');
+  if (heroPrice) heroPrice.textContent = price(products[0].price);
   document.title = title ? `${title} | 3DNow` : '3DNow | 3D printers, filament and parts';
   document.querySelectorAll('.header nav a').forEach(link => {
     if (link.hash === location.hash || location.hash.startsWith(link.hash + '/')) link.setAttribute('aria-current', 'page');
@@ -416,6 +407,10 @@ function render({initial = false} = {}) {
     if (!basket.open) main.focus({preventScroll: true});
   }
 }
+document.querySelector('.skip-link').addEventListener('click', event => {
+  event.preventDefault();
+  main.focus();
+});
 document.querySelector('#basket-open').addEventListener('click', () => basket.showModal());
 document.querySelector('#basket-close').addEventListener('click', () => basket.close());
 basket.addEventListener('click', event => {

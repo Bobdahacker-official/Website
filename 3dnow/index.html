@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="shop-tools.js" defer></script>
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261201-2">
+  <script src="./shop-tools.js?v=20261201-2" defer></script>
+  <script src="./app.js?v=20261201-2" defer></script>
 </head>
 <body>
   <svg hidden xmlns="http://www.w3.org/2000/svg">
@@ -45,7 +45,51 @@
     </div>
     <form class="wrap search-bar" id="search-form" hidden role="search"><label class="sr-only" for="query">Search products</label><input type="search" id="query" name="query" placeholder="Search printers, filament and parts"><button class="button dark">Search</button></form>
   </header>
-  <main id="main" class="wrap" tabindex="-1"></main>
+  <main id="main" class="wrap" tabindex="-1">
+    <div id="home-intro">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg> The 3D printing store</span>
+          <h1 id="hero-title">Make it<br><span class="accent">real.</span></h1>
+          <p>3D printers, filament and parts for whatever you’re making next.</p>
+          <div class="actions">
+            <a class="button primary" href="#shop/printers">Shop 3D printers</a>
+            <a class="button secondary" href="#shop/filament">Explore filament</a>
+          </div>
+        </div>
+        <a class="hero-visual" href="#product/core-one" aria-label="View Prusa CORE One+ Kit">
+          <img src="./assets/core-one.webp" alt="Prusa CORE One+ Kit" fetchpriority="high">
+          <span class="hero-caption"><strong>Prusa CORE One+ Kit</strong><span data-hero-price>£899.00</span></span>
+        </a>
+      </section>
+      <div class="service-strip">
+        <a href="#shipping"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg> UK delivery</a>
+        <a href="#track"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg> Order tracking</a>
+        <a href="#about"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> 3D Pay checkout</a>
+      </div>
+    </div>
+    <section class="catalog" aria-labelledby="featured-title">
+      <div class="catalog-head"><div><h2 id="featured-title">Shop the collection</h2><p>Find your next machine or restock your workbench.</p></div></div>
+      <div class="product-grid">
+        <article class="card">
+          <div class="card-photo"><img src="./assets/core-one.webp" alt="" loading="lazy"></div>
+          <div class="card-info"><p class="meta">3D printers</p><h3>Prusa CORE One+ Kit</h3><p class="meta">Enclosed CoreXY · 250 × 220 × 270 mm</p></div>
+        </article>
+        <article class="card">
+          <div class="card-photo"><img src="./assets/mk4s.webp" alt="" loading="lazy"></div>
+          <div class="card-info"><p class="meta">3D printers</p><h3>Original Prusa MK4S</h3><p class="meta">Open-frame FDM · 250 × 210 × 220 mm</p></div>
+        </article>
+        <article class="card">
+          <div class="card-photo"><img src="./assets/xl.webp" alt="" loading="lazy"></div>
+          <div class="card-info"><p class="meta">3D printers</p><h3>Original Prusa XL</h3><p class="meta">Single toolhead · 360 × 360 × 360 mm</p></div>
+        </article>
+        <article class="card">
+          <div class="card-photo"><img src="./assets/pla.webp" alt="" loading="lazy"></div>
+          <div class="card-info"><p class="meta">Filament</p><h3>Prusament PLA Orange</h3><p class="meta">1.75 mm · 1 kg spool</p></div>
+        </article>
+      </div>
+    </section>
+  </main>
   <footer class="footer">
     <div class="wrap footer-inner">
       <a class="logo" href="#"><span class="logo-mark"><svg class="icon"><use href="#i-cube"/></svg></span><span>3D<span class="accent">Now</span></span></a>
