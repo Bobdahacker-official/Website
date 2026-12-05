@@ -105,6 +105,36 @@ dialog{width:min(700px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border
   .filament-pack-arrow { top: 12px; right: 12px; }
   .filament-spool-guide .two { grid-template-columns: 1fr; }
 }
+.filament-pack-tags .tag { gap: 5px; }
+.filament-swatch {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  flex: none;
+  border: 1px solid #17211d45;
+  border-radius: 50%;
+}
+.filament-pack-tags .filament-swatch { width: 10px; height: 10px; }
+.filament-colour-heading h4 { margin: 0; font-size: 1rem; }
+.filament-item .filament-buy { margin-top: 8px; }
+.filament-buy-link.btn { text-decoration: none; }
+.filament-optionals {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 13px;
+}
+.filament-optionals summary { cursor: pointer; font-weight: 700; }
+.filament-optionals .filament-item:last-child { border-bottom: 0; }
+.filament-news article { align-content: start; }
+.filament-news article > p:not(.meta) { color: var(--sub); }
+#modal:has(.filament-dialog) .modal-head {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  background: var(--card);
+  padding-block: 10px;
+  border-bottom: 1px solid var(--line);
+}
 </style>
 </head>
 <body>
@@ -161,10 +191,10 @@ dialog{width:min(700px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border
   <div class="filament-hero">
     <div class="filament-hero-copy">
       <h1 id="filament-title">Bambu Filament</h1>
-      <p>Choose a pack for what you print. Each has a shopping list, UK spool options and setup instructions.</p>
+      <p>Pick a pack for your project. Each one lists the exact colours to buy, with Bambu UK spool and refill links.</p>
       <div class="row">
-        <a class="btn primary" href="https://bambu-lab-uk.myshopify.com/collections/bambu-lab-3d-printer-filament" target="_blank" rel="noopener noreferrer">Shop Bambu UK <span aria-hidden="true">↗</span></a>
-        <a class="btn" href="https://bambu-lab-uk.myshopify.com/pages/bambu-filament-overview" target="_blank" rel="noopener noreferrer">Compare materials <span aria-hidden="true">↗</span></a>
+        <a class="btn primary" href="https://uk.store.bambulab.com/collections/bambu-lab-3d-printer-filament" target="_blank" rel="noopener noreferrer">Shop Bambu UK <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://uk.store.bambulab.com/collections/petg" target="_blank" rel="noopener noreferrer">Compare PETG <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <div class="filament-hero-art" aria-hidden="true">
@@ -178,6 +208,41 @@ dialog{width:min(700px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border
     </div>
     <ul class="three filament-packs" id="filament-packs" aria-label="Filament packs"></ul>
   </div>
+  <section class="stack" aria-labelledby="filament-news-title">
+    <div class="row spread">
+      <h2 id="filament-news-title">Filament news &amp; colour ideas</h2>
+      <p class="meta">UK catalogue checked <time datetime="2026-12-05">5 December 2026</time></p>
+    </div>
+    <div class="three filament-news">
+      <article class="panel stack small-gap">
+        <time class="meta" datetime="2026-11-05">5 November 2026</time>
+        <h3>PLA Palette CMYKW</h3>
+        <p>Layer cyan, magenta, yellow, white and translucent black using Bambu Studio’s colour mixing tools. Check how many feed slots your project uses.</p>
+        <div class="row">
+          <a class="section-link" href="https://forum.bambulab.com/t/pla-palette-cmykw-five-colors-go-in-any-color-comes-out/262081" target="_blank" rel="noopener noreferrer">Bambu announcement ↗</a>
+          <a class="section-link" href="https://uk.store.bambulab.com/products/pla-palette-cmykw" target="_blank" rel="noopener noreferrer">UK bundle ↗</a>
+        </div>
+      </article>
+      <article class="panel stack small-gap">
+        <time class="meta" datetime="2026-09-28">28 September 2026</time>
+        <h3>PETG Matte</h3>
+        <p>Avocado Green, Baby Blue and Violet are low-gloss choices for organisers and practical parts. Mix and Clean Supports include links to these colours.</p>
+        <div class="row">
+          <a class="section-link" href="https://forum.bambulab.com/t/petg-matte-is-here-prints-like-pla-lasts-like-petg/260388" target="_blank" rel="noopener noreferrer">Bambu announcement ↗</a>
+          <a class="section-link" href="https://uk.store.bambulab.com/products/petg-matte" target="_blank" rel="noopener noreferrer">UK colours ↗</a>
+        </div>
+      </article>
+      <article class="panel stack small-gap">
+        <p class="meta">Seasonal palette</p>
+        <h3>Candy red and warm gold</h3>
+        <p>Pair PLA Silk+ Candy Red with PLA Metal Iridium Gold for ornaments. Use separate presets and print a small sample to check the finish.</p>
+        <div class="row">
+          <a class="section-link" href="https://uk.store.bambulab.com/products/pla-silk-upgrade?id=542503112727244848" target="_blank" rel="noopener noreferrer">Candy Red ↗</a>
+          <a class="section-link" href="https://uk.store.bambulab.com/pages/filament-sale" target="_blank" rel="noopener noreferrer">UK filament offers ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
   <section class="panel stack filament-spool-guide" aria-labelledby="filament-spool-title">
     <h2 id="filament-spool-title">Refill or with spool?</h2>
     <div class="two">
@@ -192,8 +257,8 @@ dialog{width:min(700px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border
     </div>
     <p class="meta">Check the spool’s temperature rating before drying. Use a high-temperature spool if the material’s drying temperature exceeds the standard spool’s rating.</p>
     <div class="row">
-      <a class="btn small" href="https://bambu-lab-uk.myshopify.com/products/bambu-reusable-spool" target="_blank" rel="noopener noreferrer">Standard spool &amp; mounting guide <span aria-hidden="true">↗</span></a>
-      <a class="btn small" href="https://bambu-lab-uk.myshopify.com/products/bambu-high-temperature-reusable-spool" target="_blank" rel="noopener noreferrer">High-temperature spool <span aria-hidden="true">↗</span></a>
+      <a class="btn small" href="https://uk.store.bambulab.com/products/bambu-reusable-spool?id=625113957971705858" target="_blank" rel="noopener noreferrer">Standard spool &amp; mounting guide <span aria-hidden="true">↗</span></a>
+      <a class="btn small" href="https://uk.store.bambulab.com/products/bambu-reusable-spool?id=625113957971705862" target="_blank" rel="noopener noreferrer">High-temperature spool <span aria-hidden="true">↗</span></a>
       <a class="btn small" href="https://csm.bblcdn.com/hub/9425242c00344b0e801b6179f9a243aa.pdf#page=78" target="_blank" rel="noopener noreferrer">P2S drying instructions <span aria-hidden="true">↗</span></a>
     </div>
   </section>
@@ -534,244 +599,352 @@ function openDialog(title, body) {
   modalBody.innerHTML = body;
   if (!modal.open) modal.showModal();
 }
-const bambuUk = 'https://bambu-lab-uk.myshopify.com';
-const bambuProducts = {
-  basic: ['PLA Basic', 'pla-basic-filament', 'Refill or with spool', '1 kg'],
-  matte: ['PLA Matte', 'pla-matte-filament', 'Refill or with spool', '1 kg'],
-  petg: ['PETG HF', 'petg-hf', 'Refill or with spool', '1 kg'],
-  translucent: ['PETG Translucent', 'petg-translucent', 'Refill or with spool', '1 kg'],
-  abs: ['ABS', 'abs-filament', 'Refill or with spool', '1 kg'],
-  asa: ['ASA', 'asa-filament', 'With spool', '1 kg'],
-  absgf: ['ABS-GF', 'abs-gf', 'With spool', '1 kg'],
-  tpu: ['TPU 95A HF', 'tpu-95a-hf', 'With spool', '1 kg'],
-  tpuams: ['TPU for AMS', 'tpu-for-ams', 'With spool', '1 kg'],
-  gradient: ['PLA Basic Gradient', 'pla-basic-gradient', 'With spool', '1 kg'],
-  silk: ['PLA Silk Dual Color', 'pla-silk-dual-color', 'With spool', '1 kg'],
-  metal: ['PLA Metal', 'pla-metal', 'With spool', '1 kg'],
-  cmyk: ['PLA CMYK Lithophane Bundle', 'pla-cmyk-lithophane', 'With spools', '4 × 1 kg'],
-  placf: ['PLA-CF', 'pla-cf', 'Refill or with spool', '1 kg'],
-  petgcf: ['PETG-CF', 'petg-cf', 'Refill or with spool', '1 kg'],
-  pahtcf: ['PAHT-CF', 'paht-cf', 'With spool', '0.5 kg or 1 kg'],
-  support: ['Support for PLA/PETG', 'support-for-pla-petg', 'With spool', '0.5 kg'],
-  pva: ['PVA', 'pva', 'With spool', '0.5 kg'],
-  absSupport: ['Support for ABS', 'support-for-abs', 'With spool', '0.5 kg']
-};
+const bambuUk = 'https://uk.store.bambulab.com';
 const p2sManual = 'https://csm.bblcdn.com/hub/9425242c00344b0e801b6179f9a243aa.pdf';
 const filamentSources = {
-  materials: ['Bambu material comparison', bambuUk + '/pages/bambu-filament-overview'],
-  spool: ['Bambu spool fitting guide', bambuUk + '/products/bambu-reusable-spool'],
-  hotSpool: ['High-temperature reusable spool', bambuUk + '/products/bambu-high-temperature-reusable-spool'],
-  bulk: ['Bambu UK bulk pricing', bambuUk + '/pages/bambu-filament'],
+  spool: ['Bambu spool fitting guide', bambuUk + '/products/bambu-reusable-spool?id=625113957971705858'],
+  hotSpool: ['High-temperature reusable spool', bambuUk + '/products/bambu-reusable-spool?id=625113957971705862'],
+  bulk: ['Live Bambu UK filament offers', bambuUk + '/pages/filament-sale'],
+  petgBasic: ['PETG Basic product guide', bambuUk + '/products/petg-basic'],
+  petgMatte: ['PETG Matte product guide', bambuUk + '/products/petg-matte'],
+  palette: ['PLA Palette CMYKW bundle', bambuUk + '/products/pla-palette-cmykw'],
+  silk: ['PLA Silk Multi-Color product guide', bambuUk + '/products/pla-silk-multi-color'],
   nozzle: ['P2S nozzle and filament chart', p2sManual + '#page=76'],
   drying: ['P2S filament drying guide', p2sManual + '#page=78'],
   ams: ['AMS 2 Pro compatibility sheet', 'https://store.bblcdn.com/s3/default/02bc9c24b207476a9608a314b8039509/AMS_2_Pro-EN.pdf'],
   voron: ['Voron material requirements', 'https://docs.vorondesign.com/materials.html'],
   voronQty: ['Voron part weights and sourcing', 'https://docs.vorondesign.com/sourcing_faq.html'],
-  swatches: ['Bambu filament swatches', bambuUk + '/products/bambu-filament-swatches-new']
+  swatches: ['Bambu UK colour catalogue', bambuUk + '/collections/bambu-lab-3d-printer-filament']
 };
+
+const filamentColours = {
+  basicWhite: { material: "PLA Basic", slug: "pla-basic-filament", colour: "Jade White", swatch: "#FFFFFF", size: "1 kg", spool: "40589883768892", refill: "40206189035580" },
+  basicBlack: { material: "PLA Basic", slug: "pla-basic-filament", colour: "Black", swatch: "#000000", size: "1 kg", spool: "40589883736124", refill: "40567645372476" },
+  basicRed: { material: "PLA Basic", slug: "pla-basic-filament", colour: "Red", swatch: "#C12E1F", size: "1 kg", spool: "40589883670588", refill: "40206189396028" },
+  basicBlue: { material: "PLA Basic", slug: "pla-basic-filament", colour: "Blue", swatch: "#0A2989", size: "1 kg", spool: "40630665674812", refill: "40206189101116" },
+  basicGreen: { material: "PLA Basic", slug: "pla-basic-filament", colour: "Bambu Green", swatch: "#00AE42", size: "1 kg", spool: "40621342294076", refill: "41465095782460" },
+  basicGray: { material: "PLA Basic", slug: "pla-basic-filament", colour: "Gray", swatch: "#8E9089", size: "1 kg", spool: "40674109751356", refill: "40206189133884" },
+  basicPumpkin: { material: "PLA Basic", slug: "pla-basic-filament", colour: "Pumpkin Orange", swatch: "#FF9016", size: "1 kg", spool: "566023328024743943", refill: "42301702012988" },
+  matteWhite: { material: "PLA Matte", slug: "pla-matte", colour: "Ivory White", swatch: "#FFFFFF", size: "1 kg", spool: "40589886062652", refill: "40215560814652" },
+  matteCharcoal: { material: "PLA Matte", slug: "pla-matte", colour: "Charcoal", swatch: "#252525", size: "1 kg", spool: "40589886128188", refill: "40215560978492" },
+  matteMarine: { material: "PLA Matte", slug: "pla-matte", colour: "Marine Blue", swatch: "#0078BF", size: "1 kg", spool: "40589886193724", refill: "40215561175100" },
+  matteScarlet: { material: "PLA Matte", slug: "pla-matte", colour: "Scarlet Red", swatch: "#DE4343", size: "1 kg", spool: "40589886259260", refill: "40215561076796" },
+  matteTerracotta: { material: "PLA Matte", slug: "pla-matte", colour: "Terracotta", swatch: "#B86E52", size: "1 kg", refill: "563880021386412077" },
+  matteTan: { material: "PLA Matte", slug: "pla-matte", colour: "Desert Tan", swatch: "#E8DBB7", size: "1 kg", refill: "41553354326076" },
+  petgBlack: { material: "PETG Basic", slug: "petg-basic", colour: "Black", swatch: "#101315", size: "1 kg", refill: "703096127225905165", spool: "703096127225905171" },
+  petgPine: { material: "PETG Basic", slug: "petg-basic", colour: "Pine Green", swatch: "#285347", size: "1 kg", refill: "738163919841108000", spool: "738163919841108006" },
+  petgMisty: { material: "PETG Basic", slug: "petg-basic", colour: "Misty Blue", swatch: "#819DAD", size: "1 kg", spool: "738163919841107994", refill: "738163919841107988" },
+  petgAvocado: { material: "PETG Matte", slug: "petg-matte", colour: "Avocado Green", swatch: "#829A59", size: "1 kg", spool: "775963644822290524", refill: "775963644822290518" },
+  petgBabyBlue: { material: "PETG Matte", slug: "petg-matte", colour: "Baby Blue", swatch: "#93C6DB", size: "1 kg", spool: "775963644822290512", refill: "775963644822290506" },
+  petgViolet: { material: "PETG Matte", slug: "petg-matte", colour: "Violet", swatch: "#9A80BB", size: "1 kg", refill: "775963644822290494", spool: "775963644822290500" },
+  clearPetg: { material: "PETG Translucent", slug: "petg-translucent", colour: "Clear", swatch: "#E3E9E6", size: "1 kg", spool: "41525579284540", refill: "41763634479164" },
+  absBlack: { material: "ABS", slug: "abs-filament", colour: "Black", swatch: "#000000", size: "1 kg", spool: "40671647957052", refill: "40206187561020" },
+  absWhite: { material: "ABS", slug: "abs-filament", colour: "White", swatch: "#FFFFFF", size: "1 kg", spool: "40671648022588", refill: "40206187593788" },
+  absOrange: { material: "ABS", slug: "abs-filament", colour: "Orange", swatch: "#FF6A13", size: "1 kg", refill: "41905581916220" },
+  asaGreen: { material: "ASA", slug: "asa-filament", colour: "Green", swatch: "#00A6A0", size: "1 kg", spool: "40661381742652" },
+  asaRed: { material: "ASA", slug: "asa-filament", colour: "Red", swatch: "#E02928", size: "1 kg", spool: "40661381709884" },
+  glassOrange: { material: "ABS-GF", slug: "abs-gf", colour: "Orange", swatch: "#F48438", size: "1 kg", spool: "41446246514748" },
+  tpuBlack: { material: "TPU 95A HF", slug: "tpu-95a-hf", colour: "Black", swatch: "#101820", size: "1 kg", spool: "40815123464252" },
+  tpuBlue: { material: "TPU 95A HF", slug: "tpu-95a-hf", colour: "Blue", swatch: "#0072CE", size: "1 kg", spool: "40815123562556" },
+  amsNeon: { material: "TPU for AMS", slug: "tpu-for-ams", colour: "Neon Green", swatch: "#90FF1A", size: "1 kg", spool: "532448685015679005" },
+  amsRed: { material: "TPU for AMS", slug: "tpu-for-ams", colour: "Red", swatch: "#ED0000", size: "1 kg", spool: "532448685015678987" },
+  silkNeon: { material: "PLA Silk Multi-Color", slug: "pla-silk-multi-color", colour: "Neon City", swatch: "#0047BB #EF60A3", size: "1 kg", spool: "40919165173820" },
+  silkRose: { material: "PLA Silk Multi-Color", slug: "pla-silk-multi-color", colour: "Gilded Rose", swatch: "#DE5288 #FF9425", size: "1 kg", spool: "40919165108284" },
+  silkCandy: { material: "PLA Silk+", slug: "pla-silk-upgrade", colour: "Candy Red", swatch: "#C91C36", size: "1 kg", spool: "542503112727244848" },
+  metalGold: { material: "PLA Metal", slug: "pla-metal", colour: "Iridium Gold Metallic", swatch: "#B39B84", size: "1 kg", spool: "40645122981948" },
+  gradientCitrus: { material: "PLA Basic Gradient", slug: "pla-basic-gradient", colour: "Pink Citrus", swatch: "#F2A0BA #FED16C", size: "1 kg", spool: "545400458347720721" },
+  cfLava: { material: "PLA-CF", slug: "pla-cf", colour: "Lava Gray", swatch: "#4D5054", size: "1 kg", refill: "42285570261052", spool: "40625708236860" },
+  petgCfBlack: { material: "PETG-CF", slug: "petg-cf", colour: "Black", swatch: "#000000", size: "1 kg", refill: "42116716920892", spool: "40594018926652" },
+  nylonBlack: { material: "PAHT-CF", slug: "paht-cf", colour: "Black", swatch: "#000000", size: "0.5 kg", spool: "40567647567932" },
+  supportNature: { material: "Support for PLA/PETG", slug: "support-for-pla-petg", colour: "Nature", swatch: "#E2D9BA", size: "0.5 kg", spool: "41877241462844" },
+  pvaClear: { material: "PVA", slug: "pva", colour: "Clear", swatch: "#F0F1A8", size: "0.5 kg", spool: "41144173920316" },
+  absSupportWhite: { material: "Support for ABS", slug: "support-for-abs", colour: "White", swatch: "#F6F6F2", size: "0.5 kg", spool: "42007984898108" },
+};
+
 const filamentPacks = [
   {
     title: '3D Printing 3D Printers',
-    summary: 'Heat-resistant printed parts for a Voron and other enclosed printer builds.',
-    items: [
-      ['abs', 'Main + accent colours', 'Use standard ABS for the specified structural parts. Choose a separate accent roll only if your build calls for one.'],
-      ['asa', 'Alternative', 'Use ASA in place of ABS where the printer project explicitly permits it.']
+    summary: 'Black structural parts and white accents for a Voron-style build.',
+    recommended: [
+      ['absBlack', 'Main colour', 'Start with one roll and add more if your sliced parts list requires it.'],
+      ['absWhite', 'Accent colour', 'Use for handles and accent parts specified by the build.']
+    ],
+    optional: [
+      ['absOrange', 'Accent swap', 'A bright orange refill to replace the white accents.'],
+      ['asaGreen', 'Material swap', 'Use ASA only where your printer project permits it.']
     ],
     steps: [
-      'Start with your exact build’s printed-parts list and material rules. Slice the parts and total grams by colour before ordering. Allow for test prints and reprints.',
-      'Print ABS or ASA in a ventilated, enclosed setup. Follow the project’s perimeter, infill and orientation requirements and check a small part for fit before printing the set.',
-      'Choose ABS refills if you have an empty compatible spool rated for your drying cycle. Otherwise choose ABS with spool or the listed ASA with spool.'
+      'Check the exact build’s printed-parts list. Slice and total grams by colour before ordering, including allowance for fit tests and reprints.',
+      'Use a ventilated, enclosed printer for ABS or ASA. Follow the build’s material, orientation, wall and infill requirements.'
     ],
     sources: ['voron', 'voronQty', 'drying', 'hotSpool']
   },
   {
     title: 'Beginner Pack',
-    summary: 'Two easy PLA rolls for first prints, organisers and gifts.',
-    items: [
-      ['basic', '1 roll', 'A neutral colour for calibration, organisers and everyday parts. Choose with spool for your first roll.'],
-      ['matte', '1 roll', 'A contrasting roll for gifts, display pieces and labels. Buy with spool if you want to keep both rolls loaded.']
+    summary: 'Jade White and Marine Blue for first prints, organisers and gifts.',
+    recommended: [
+      ['basicWhite', '1 roll', 'A neutral colour for first-layer tests, organisers and everyday prints.'],
+      ['matteMarine', '1 roll', 'A matte contrast for display pieces and labels.']
+    ],
+    optional: [
+      ['basicGreen', 'Base colour swap', 'Use a bright green in place of Jade White.'],
+      ['matteCharcoal', 'Accent swap', 'Use Charcoal instead of Marine Blue for a neutral pair.']
     ],
     steps: [
-      'Start with the Bambu PLA Basic preset and the nozzle size actually installed. Run a small first-layer test on the plate selected in Bambu Studio.',
-      'Load the matte roll with its own PLA Matte preset. Swap to refills after you have a spare compatible spool.'
+      'Buy both with spools if you want them loaded at once and have no spare. Match the plate and nozzle in Bambu Studio.',
+      'Use the PLA Basic preset for Jade White and the PLA Matte preset for Marine Blue. Print a small test for each.'
     ],
-    sources: ['materials', 'spool']
+    sources: ['spool', 'swatches']
   },
   {
     title: 'Mix',
-    summary: 'Three materials to try everyday, display and functional printing.',
-    items: [
-      ['basic', '1 roll', 'Use this for fit checks and general parts.'],
-      ['matte', '1 roll', 'Print display pieces where you want less shine.'],
-      ['petg', '1 roll', 'Use for brackets and clips that need more toughness than a typical PLA display print.']
+    summary: 'Jade White PLA, Terracotta matte PLA and Avocado Green PETG Matte.',
+    recommended: [
+      ['basicWhite', '1 roll', 'Use for general projects and fit checks.'],
+      ['matteTerracotta', '1 roll', 'A warm matte finish for planters and decorative parts.'],
+      ['petgAvocado', '1 roll', 'Use PETG Matte for organisers and clips that see regular handling.']
+    ],
+    optional: [
+      ['petgBabyBlue', 'PETG colour swap', 'Use Baby Blue instead of Avocado Green.'],
+      ['matteTan', 'PLA colour swap', 'Use Desert Tan instead of Terracotta.']
     ],
     steps: [
-      'Order one of each. Count the empty spools you can keep in rotation before choosing refills.',
-      'Print the same small sample in all three using their own presets. Dry PETG HF per Bambu’s instructions and compare samples before committing to a long job.'
+      'Terracotta is linked as a refill. Use a spare reusable spool or choose a colour sold with a spool.',
+      'Keep a separate preset for each material. Follow the PETG Matte product instructions for drying, plate choice and cooling before removal.'
     ],
-    sources: ['materials', 'drying', 'spool']
+    sources: ['petgMatte', 'spool', 'drying']
   },
   {
     title: 'Low Price Pack',
-    summary: 'Stock up on workhorse colours and compare delivered cost per kilo.',
-    items: [
-      ['basic', '2 rolls', 'Start with black and white PLA for repeat prints. Choose refills when you already have compatible spools.'],
-      ['matte', 'Optional extra', 'Add a display colour if it qualifies for the current bulk offer and you will use it.'],
-      ['petg', 'Optional extra', 'Add one functional roll only if you have PETG jobs scheduled.']
+    summary: 'Black and Jade White PLA refills with a separate PETG option.',
+    recommended: [
+      ['basicBlack', '1 roll', 'Use for general parts and test runs.', 'refill'],
+      ['basicWhite', '1 roll', 'A second everyday colour for labels and prototypes.', 'refill']
+    ],
+    optional: [
+      ['basicGray', 'Extra PLA roll', 'A useful neutral if you already use it often.', 'refill'],
+      ['petgBlack', 'Functional roll', 'Choose this if you have a PETG job coming up.', 'refill']
     ],
     steps: [
-      'Open the UK bulk table, select your colours and check which format qualifies. Compare the delivered cost per kilo at checkout.',
-      'Price a reusable spool into the first order if you need one. Buy only as many refills as your empty-spool supply and upcoming prints justify.'
+      'Refills need empty compatible spools. Compare the total after shipping against the with-spool options if you need more spools.',
+      'Check Bambu’s live UK offer and basket thresholds before adding rolls to reach a discount.'
     ],
     sources: ['bulk', 'spool']
   },
   {
     title: 'Outdoor Pack',
-    summary: 'Weather-resistant filament for plant markers, covers and garden hardware.',
-    items: [
-      ['asa', '1 roll', 'First choice for long-term sun exposure when your printer can handle enclosed ASA printing.'],
-      ['petg', '1 roll', 'A practical option for less demanding outdoor clips and covers. Test the fit and stiffness for the job.'],
-      ['translucent', 'Optional roll', 'Use for light diffusers, indicators and coloured covers. Try a small thickness sample first.']
+    summary: 'Green ASA and Pine Green PETG Basic for exposed and sheltered jobs.',
+    recommended: [
+      ['asaGreen', '1 roll', 'Use ASA for parts that will spend significant time in direct sunlight, if your printer supports it.'],
+      ['petgPine', '1 roll', 'Use PETG Basic for everyday outdoor clips, covers and plant labels.']
+    ],
+    optional: [
+      ['asaRed', 'ASA colour swap', 'A visible red for markers and handles.'],
+      ['clearPetg', 'Light diffuser', 'Use transparent-looking PETG for a cover or diffuser.']
     ],
     steps: [
-      'For ASA, use a ventilated, enclosed setup, the ASA preset and the recommended build plate. Test warping on a small part.',
-      'Dry PETG as directed and select the exact PETG HF or PETG Translucent profile. Compare a test piece in the conditions it will actually see.'
+      'Print ASA with a ventilated enclosure and its own preset. Check a small part for warping first.',
+      'Dry PETG as directed. Use the exact PETG Basic or PETG Translucent preset and test the part under the expected conditions.'
     ],
-    sources: ['materials', 'drying', 'nozzle']
+    sources: ['petgBasic', 'drying', 'nozzle']
   },
   {
     title: 'Workshop Pack',
-    summary: 'Materials for jigs, fixtures, holders and dimension checks.',
-    items: [
-      ['petg', '1 roll', 'Start here for tool holders, bins and everyday workshop brackets.'],
-      ['abs', '1 roll', 'Use for jobs needing more heat resistance if your setup can print ABS.'],
-      ['absgf', 'Optional roll', 'Choose for tougher, stiffer fixtures when you have the required hardened nozzle and verified feed path.']
+    summary: 'Black PETG Basic and white ABS for jigs, holders and fit checks.',
+    recommended: [
+      ['petgBlack', '1 roll', 'Start with PETG Basic for tool holders, bins and everyday brackets.'],
+      ['absWhite', '1 roll', 'Use ABS for projects needing more heat resistance when your printer can handle it.']
+    ],
+    optional: [
+      ['glassOrange', 'Stiff fixture option', 'Use ABS-GF for a bright fixture when your nozzle and feed path support it.'],
+      ['petgMisty', 'PETG colour swap', 'A muted blue if black parts are hard to see on the workbench.']
     ],
     steps: [
-      'Print a short fit coupon with your critical holes and clearances before starting the full part.',
-      'Use a ventilated enclosure for ABS and ABS-GF. Use the manufacturer’s hardened-nozzle requirements for ABS-GF and check compatibility before loading it into any feeder.'
+      'Print a small fit coupon to check holes and clearances before committing to large parts.',
+      'Use a ventilated enclosure for ABS and ABS-GF. Check the hardened nozzle and feeder requirements for ABS-GF.'
     ],
-    sources: ['nozzle', 'ams', 'materials']
+    sources: ['petgBasic', 'nozzle', 'ams']
   },
   {
     title: 'Flexible Pack',
-    summary: 'Two TPU choices for bumpers, feet and parts that flex.',
-    items: [
-      ['tpu', '1 roll', 'Choose when you want the more pliable material. Feed it from the external spool holder on a P2S.'],
-      ['tpuams', '1 roll', 'Choose for compatible AMS feeding and colour changes. This formulation is noticeably firmer than TPU 95A HF.']
+    summary: 'Black TPU 95A HF and Neon Green TPU for AMS for two levels of flex.',
+    recommended: [
+      ['tpuBlack', '1 roll', 'Use this softer option for feet and bumpers. Feed from the P2S external spool holder.'],
+      ['amsNeon', '1 roll', 'Use this firmer TPU for compatible AMS feeding and visible flexible parts.']
+    ],
+    optional: [
+      ['tpuBlue', 'Soft TPU colour swap', 'Blue in the same TPU 95A HF material.'],
+      ['amsRed', 'AMS TPU colour swap', 'Red in the same TPU for AMS material.']
     ],
     steps: [
-      'Pick by flexibility and feed path. Keep TPU 95A HF out of standard AMS or AMS 2 Pro feeding. Check the compatibility chart for your exact setup.',
-      'Dry the TPU before use, load the matching profile and print a small sample to check flex and layer bonding.'
+      'Select the right feed path. Use the external holder for TPU 95A HF on a P2S and a compatible AMS for TPU for AMS.',
+      'Dry the filament, load its matching profile and test the bend and fit on a small sample.'
     ],
     sources: ['ams', 'nozzle', 'drying']
   },
   {
     title: 'Fine Detail Pack',
-    summary: 'Plain PLA for lettering, miniatures and small fitted parts.',
-    items: [
-      ['matte', '1 roll', 'Use a light matte colour to make relief and small surface details easier to see.'],
-      ['basic', '1 roll', 'Use a contrasting plain PLA colour for tiny labels, nameplates and fit tests.']
+    summary: 'Ivory White and black PLA for tiny lettering and surfaces.',
+    recommended: [
+      ['matteWhite', '1 roll', 'Light matte PLA makes small relief and texture easy to see.'],
+      ['basicBlack', '1 roll', 'Plain black PLA provides contrast for lettering and inlays.']
+    ],
+    optional: [
+      ['matteCharcoal', 'Black finish swap', 'Use Charcoal to keep both light and dark parts matte.'],
+      ['matteMarine', 'Accent swap', 'A blue alternative to the black PLA for nameplates.']
     ],
     steps: [
-      'Use a compatible 0.2 mm nozzle if you need finer features. Set that nozzle in the printer and slicer, then select a matching fine-layer profile.',
-      'Print a small lettering sample first. Avoid fibre-filled and other clog-prone filament on this nozzle unless explicitly supported.'
+      'If using a supported 0.2 mm nozzle, select it on the printer and in the slicer and use the matching fine-layer profile.',
+      'Print a short lettering sample before the full job. Check product guidance before putting filled or specialty filament through a small nozzle.'
     ],
-    sources: ['nozzle', 'swatches', 'materials']
+    sources: ['nozzle', 'swatches']
   },
   {
     title: 'Multicolour Pack',
-    summary: 'Four-colour PLA for signs, logos and lithophanes.',
-    items: [
-      ['basic', '4 colours', 'Pick white, black and two accent colours for signs. Buy with spool for every loaded slot that lacks an empty spool.'],
-      ['matte', 'Alternative palette', 'Use four compatible PLA Matte colours for a consistent matte finish.'],
-      ['cmyk', 'Specialty alternative', 'Choose the four-spool bundle for a CMYK lithophane or a profile built for that palette.']
+    summary: 'Four matching PLA Basic rolls for a four-slot AMS palette.',
+    recommended: [
+      ['basicWhite', '1 roll · Slot 1', 'Jade White for backgrounds or lettering.'],
+      ['basicBlack', '1 roll · Slot 2', 'Black for outlines and contrast.'],
+      ['basicRed', '1 roll · Slot 3', 'Red for warm accents.'],
+      ['basicBlue', '1 roll · Slot 4', 'Blue for cool accents.']
+    ],
+    optional: [
+      ['basicGreen', 'Accent swap', 'Swap for either Red or Blue for a fresh or festive palette.'],
+      ['basicPumpkin', 'Accent swap', 'Swap for Red for an orange and blue pair. This colour is linked as a refill.'],
+      ['matteWhite', 'Matte palette · Slot 1', 'Use with the other three matte rolls below for an alternative finish.'],
+      ['matteCharcoal', 'Matte palette · Slot 2', 'Replace Black with Charcoal.'],
+      ['matteScarlet', 'Matte palette · Slot 3', 'Replace Red with Scarlet Red.'],
+      ['matteMarine', 'Matte palette · Slot 4', 'Replace Blue with Marine Blue.']
     ],
     steps: [
-      'Load the filament into your compatible AMS, confirm each slot and assign the model colours in Bambu Studio. Keep the same PLA formulation across the palette when possible.',
-      'Check the sliced colour changes and flush volume before you print. Run a small colour sample, especially for a backlit print.'
+      'Buy one of each default colour, using the with-spool links for a new AMS. Use the refill links if you already have four compatible empty spools.',
+      'Assign slots in Bambu Studio, slice the model and inspect the colour changes and flushing before starting.'
     ],
-    sources: ['ams', 'swatches', 'spool']
+    sources: ['ams', 'palette', 'swatches', 'spool']
   },
   {
     title: 'Display & Silk Pack',
-    summary: 'Gloss, metallic effects and colour shifts for display prints.',
-    items: [
-      ['silk', '1 roll', 'Two-tone silk for vases and sculptures. The visible colours shift with viewing angle and part orientation.'],
-      ['metal', '1 roll', 'Metallic-looking PLA for display surfaces and prop details.'],
-      ['gradient', 'Optional roll', 'Use when you want the colour to change as filament feeds during the print.']
+    summary: 'Blue-magenta silk and warm metallic gold for display models.',
+    recommended: [
+      ['silkNeon', '1 roll', 'Neon City combines blue and magenta in a dual-colour silk roll.'],
+      ['metalGold', '1 roll', 'Iridium Gold Metallic adds a muted metal finish.']
+    ],
+    optional: [
+      ['silkRose', 'Silk swap', 'Gilded Rose switches the palette to pink and gold.'],
+      ['silkCandy', 'Seasonal gloss', 'Candy Red is a single-colour PLA Silk+ option for glossy decorations.'],
+      ['gradientCitrus', 'Gradient option', 'Pink Citrus adds a pink-to-yellow colour shift on larger pieces.']
     ],
     steps: [
-      'Use each material’s own profile and verify nozzle compatibility. Slice a small sample in the same orientation as your display part.',
-      'Check gloss at the speed you plan to use. For a gradient, the length of filament consumed determines which part of the colour transition appears.'
+      'Use each material’s own preset and check nozzle compatibility. Try a small sample at the same orientation and outer-wall speed.',
+      'Preview dual-colour silk from the viewing angle that matters. For gradients, the filament consumed determines which transition you see.'
     ],
-    sources: ['swatches', 'nozzle', 'materials']
+    sources: ['silk', 'nozzle', 'swatches']
   },
   {
     title: 'Carbon-Fibre Pack',
-    summary: 'Three fibre-filled options for rigid parts and engineering tests.',
-    items: [
-      ['placf', '1 roll', 'Start with rigid, matte fit-check parts printed in PLA-CF.'],
-      ['petgcf', '1 roll', 'Choose PETG-CF for stiffer workshop components where the PETG profile suits the job.'],
-      ['pahtcf', 'Optional 0.5 kg trial', 'Choose the smaller spool to qualify a heat-resistant engineering part before stocking up.']
+    summary: 'Lava Gray PLA-CF and black PETG-CF for stiff test parts.',
+    recommended: [
+      ['cfLava', '1 roll', 'Start with PLA-CF for rigid fit checks.'],
+      ['petgCfBlack', '1 roll', 'Try PETG-CF on functional parts that suit the PETG profile.']
+    ],
+    optional: [
+      ['nylonBlack', '0.5 kg test roll', 'Trial PAHT-CF when the part requires a more heat-resistant engineering material.']
     ],
     steps: [
-      'Use the specified hardened steel nozzle. Check each product page for its allowed diameters, flow limits and exact AMS model support before loading.',
-      'Dry to the material’s specification, check the spool’s temperature rating and print a test part in the intended orientation before a full job.'
+      'Use the specified hardened steel nozzle and check the allowed diameter and feed method for each filament.',
+      'Dry to the material’s specification using a spool rated for that temperature. Test in the intended print orientation.'
     ],
     sources: ['nozzle', 'ams', 'drying', 'hotSpool']
   },
   {
     title: 'Clean Supports Pack',
-    summary: 'Interface materials for cleaner undersides, overhangs and cavities.',
-    items: [
-      ['support', '1 spool', 'Breakaway support interface for PLA or PETG. Use the matching base filament for the body of the supports.'],
-      ['pva', 'Alternative', 'Water-soluble support for suitable jobs with hard-to-reach cavities. Dry before use.'],
-      ['absSupport', 'ABS-only option', 'Use the dedicated ABS support product for compatible ABS jobs.']
+    summary: 'Nature breakaway support with soluble and ABS-specific options.',
+    recommended: [
+      ['supportNature', '1 spool', 'Breakaway interface material for matching PLA or PETG jobs.']
+    ],
+    optional: [
+      ['pvaClear', 'Soluble support', 'Clear PVA for compatible prints with hard-to-reach cavities.'],
+      ['absSupportWhite', 'ABS-only support', 'Choose white ABS support for an ABS job requiring a dedicated support material.'],
+      ['petgViolet', 'PETG model roll', 'Optional matte violet PETG for the model itself.']
     ],
     steps: [
-      'Check that the support material matches the model filament. In Bambu Studio, assign the support product to the interface where appropriate and keep the main filament for the support base.',
-      'Run a small overhang test with the product’s recommended interface and purge settings. Use dry PVA only with a compatible feed path and dissolve it as the product guide describes.'
+      'Match the support filament to the model material. Where recommended, use the model material for the body of the support and the dedicated filament for the contact interface.',
+      'Test interface and purge settings on a small overhang. Keep PVA dry and follow its feeder and dissolution instructions.'
     ],
     sources: ['nozzle', 'ams', 'drying']
   }
 ];
 
 const filamentGrid = one('#filament-packs');
+
+function filamentSwatch({ swatch }) {
+  const colours = swatch.split(' ');
+  const background = colours.length > 1 ? `linear-gradient(110deg, ${colours.join(', ')})` : colours[0];
+  return `<span class="filament-swatch" style="background:${safe(background)}" aria-hidden="true"></span>`;
+}
+
 filamentGrid.innerHTML = filamentPacks.map((pack, index) => `
   <li>
     <button class="filament-pack" type="button" data-filament-pack="${index}" aria-haspopup="dialog" aria-labelledby="filament-pack-name-${index}" aria-describedby="filament-pack-desc-${index}">
       <span class="filament-pack-title" id="filament-pack-name-${index}">${safe(pack.title)}</span>
       <span class="filament-pack-arrow" aria-hidden="true">↗</span>
       <span class="meta" id="filament-pack-desc-${index}">${safe(pack.summary)}</span>
-      <span class="row filament-pack-tags" aria-hidden="true">${pack.items.map(([key]) => `<span class="tag">${safe(bambuProducts[key][0])}</span>`).join('')}</span>
+      <span class="row filament-pack-tags" aria-hidden="true">${pack.recommended.map(([key]) => {
+        const shade = filamentColours[key];
+        return `<span class="tag">${filamentSwatch(shade)}${safe(shade.colour)}</span>`;
+      }).join('')}</span>
     </button>
   </li>
 `).join('');
+
+function filamentBuyLink(shade, format, primary) {
+  const variant = shade[format];
+  const label = format === 'spool' ? 'With spool' : 'Refill';
+  const url = `${bambuUk}/products/${shade.slug}?skr=yes&id=${variant}`;
+  const accessibleLabel = `${shade.material} ${shade.colour}, ${shade.size}, ${label.toLowerCase()} at Bambu UK`;
+  return `<a class="btn small filament-buy-link${primary ? ' primary' : ''}" ${external} href="${safe(url)}" aria-label="${safe(accessibleLabel)}">${label} <span aria-hidden="true">↗</span></a>`;
+}
+
+function filamentRows(rows) {
+  return rows.map(([key, amount, note, preferredFormat]) => {
+    const shade = filamentColours[key];
+    const first = preferredFormat || (shade.spool ? 'spool' : 'refill');
+    const second = first === 'spool' ? 'refill' : 'spool';
+    return `<li class="filament-item">
+      <div class="row spread">
+        <div class="row filament-colour-heading">${filamentSwatch(shade)}<h4>${safe(shade.colour)}</h4></div>
+        <span class="tag">${safe(amount)}</span>
+      </div>
+      <p class="meta">${safe(shade.material)} · ${safe(shade.size)}</p>
+      <p>${safe(note)}</p>
+      <div class="row filament-buy">${filamentBuyLink(shade, first, true)}${shade[second] ? filamentBuyLink(shade, second, false) : ''}</div>
+    </li>`;
+  }).join('');
+}
 
 filamentGrid.addEventListener('click', event => {
   const button = event.target.closest('[data-filament-pack]');
   if (!button) return;
   const pack = filamentPacks[Number(button.dataset.filamentPack)];
-  const shopping = pack.items.map(([key, amount, note]) => {
-    const [name, slug, format, size] = bambuProducts[key];
-    return `<li class="filament-item">
-      <div class="row spread"><a ${external} href="${bambuUk}/products/${safe(slug)}">${safe(name)} <span aria-hidden="true">↗</span></a><span class="tag">${safe(amount)}</span></div>
-      <p class="meta">${safe(size)} · ${safe(format)}</p>
-      <p>${safe(note)}</p>
-    </li>`;
-  }).join('');
   const guides = pack.sources.map(key => {
     const [name, url] = filamentSources[key];
     return `<a class="btn small" ${external} href="${safe(url)}">${safe(name)} <span aria-hidden="true">↗</span></a>`;
   }).join('');
-  openDialog(pack.title, `<div class="stack">
+  openDialog(pack.title, `<div class="stack filament-dialog">
     <p class="lead">${safe(pack.summary)}</p>
-    <section aria-label="Bambu Lab UK shopping list"><h3>Shopping list</h3><ul class="filament-items">${shopping}</ul></section>
-    <p class="meta">On each Bambu UK listing, pick a colour, then check which type and size are available.</p>
+    <section aria-labelledby="filament-default-title">
+      <h3 id="filament-default-title">Default shopping list</h3>
+      <p class="meta">The highlighted link is the suggested format. Refill links require an empty compatible spool.</p>
+      <ul class="filament-items" id="filament-default-list">${filamentRows(pack.recommended)}</ul>
+    </section>
+    <details class="filament-optionals">
+      <summary>Optional colours and swaps (${pack.optional.length})</summary>
+      <ul class="filament-items">${filamentRows(pack.optional)}</ul>
+    </details>
     <section class="stack small-gap" aria-label="Printing and spool setup"><h3>Before you print</h3><ol class="filament-steps">${pack.steps.map(step => `<li>${safe(step)}</li>`).join('')}</ol></section>
     <section class="stack small-gap" aria-label="Guides and accessories"><h3>Guides and accessories</h3><div class="row filament-sources">${guides}</div></section>
   </div>`);
+  modal.scrollTop = 0;
 });
 
 function newId() {
