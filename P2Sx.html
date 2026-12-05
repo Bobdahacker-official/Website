@@ -120,6 +120,7 @@ dialog{width:min(700px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border
 .filament-colour-heading h4 { margin: 0; font-size: 1rem; }
 .filament-item .filament-buy { margin-top: 8px; }
 .filament-buy-link.btn { text-decoration: none; }
+.filament-bundle { margin: 10px 0 2px; }
 .filament-optionals {
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -208,7 +209,7 @@ dialog{width:min(700px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border
       <h2>Filament packs</h2>
       <p class="meta" id="filament-pack-count"></p>
     </div>
-    <p class="meta">Bambu UK single-roll prices checked <time datetime="2026-12-05">5 December 2026</time>. Prices include VAT. Totals exclude delivery and multibuy discounts.</p>
+    <p class="meta">Bambu UK prices checked <time datetime="2026-12-05">5 December 2026</time>. Totals include VAT and exclude delivery and any extra basket discounts.</p>
     <ul class="three filament-packs" id="filament-packs" aria-label="Filament packs"></ul>
   </div>
   <section class="stack" aria-labelledby="filament-news-title">
@@ -763,20 +764,26 @@ const filamentPacks = [
   },
   {
     title: 'Low Price Pack',
-    summary: 'Four PLA Basic refills in three workhorse neutrals and one bright accent.',
+    summary: 'Bambu’s four-roll PLA Basic bundle with Black, Jade White, Gray and Bambu Green. Spools included.',
+    bundle: {
+      name: 'PLA Basic Starter Classic Pack',
+      url: bambuUk + '/products/pla-basic-beginner-s-filament-pack',
+      pence: 4076,
+      kilograms: 4
+    },
     recommended: [
-      ['basicBlack', '1 roll', 'Use for general parts and test runs.', 'refill'],
-      ['basicWhite', '1 roll', 'Use for labels, tests and light-coloured parts.', 'refill'],
-      ['basicGray', '1 roll', 'A neutral for prototypes, tool holders and reprints.', 'refill'],
-      ['basicGreen', '1 roll', 'Use the bright accent for handles, colour coding and gifts.', 'refill']
+      ['basicBlack', 'With spool', 'Use for general parts and test runs.'],
+      ['basicWhite', 'With spool', 'Use for labels, tests and light-coloured parts.'],
+      ['basicGray', 'With spool', 'A neutral for prototypes, tool holders and reprints.'],
+      ['basicGreen', 'With spool', 'Use the bright accent for handles, colour coding and gifts.']
     ],
     optional: [
-      ['basicPumpkin', 'Accent swap', 'Use Pumpkin Orange in place of Bambu Green.', 'refill'],
+      ['basicPumpkin', 'Extra accent', 'Add a Pumpkin Orange refill for labels or colour coding if you have a spare spool.', 'refill'],
       ['petgBlack', 'Functional roll', 'Choose this if you have a PETG job coming up.', 'refill']
     ],
     steps: [
-      'Refills need empty compatible spools. Compare the total after shipping against the with-spool options if you need more spools.',
-      'Check Bambu’s live UK offer and basket thresholds before adding rolls to reach a discount.'
+      'All four rolls arrive mounted and use the PLA Basic preset. Load the colours you need and keep the empty spools for future refills.',
+      'Check the delivered total on the bundle page before ordering.'
     ],
     sources: ['bulk', 'spool']
   },
@@ -944,6 +951,7 @@ function filamentFormat(shade, requestedFormat) {
 }
 
 function filamentPackTotal(pack) {
+  if (pack.bundle) return money(pack.bundle.pence / 100);
   const pence = pack.recommended.reduce((total, [key, , , preferredFormat]) => {
     const shade = filamentColours[key];
     const format = filamentFormat(shade, pack.fixedFormat ?? preferredFormat);
@@ -982,7 +990,7 @@ function filamentBuyLink(shade, format, primary) {
   return `<a class="btn small filament-buy-link${primary ? ' primary' : ''}" ${external} href="${safe(url)}" aria-label="${safe(accessibleLabel)}">${label} · ${safe(price)} <span aria-hidden="true">↗</span></a>`;
 }
 
-function filamentRows(rows, fixedFormat) {
+function filamentRows(rows, { fixedFormat, bundled = false } = {}) {
   return rows.map(([key, amount, note, preferredFormat]) => {
     const shade = filamentColours[key];
     const first = filamentFormat(shade, fixedFormat ?? preferredFormat);
@@ -994,7 +1002,7 @@ function filamentRows(rows, fixedFormat) {
       </div>
       <p class="meta">${safe(shade.material)} · ${safe(shade.size)}</p>
       <p>${safe(note)}</p>
-      <div class="row filament-buy">${filamentBuyLink(shade, first, true)}${!fixedFormat && shade[second] ? filamentBuyLink(shade, second, false) : ''}</div>
+      ${bundled ? '' : `<div class="row filament-buy">${filamentBuyLink(shade, first, true)}${!fixedFormat && shade[second] ? filamentBuyLink(shade, second, false) : ''}</div>`}
     </li>`;
   }).join('');
 }
@@ -1003,6 +1011,7 @@ filamentGrid.addEventListener('click', event => {
   const button = event.target.closest('[data-filament-pack]');
   if (!button) return;
   const pack = filamentPacks[Number(button.dataset.filamentPack)];
+  const { bundle } = pack;
   const guides = pack.sources.map(key => {
     const [name, url] = filamentSources[key];
     return `<a class="btn small" ${external} href="${safe(url)}">${safe(name)} <span aria-hidden="true">↗</span></a>`;
@@ -1011,14 +1020,15 @@ filamentGrid.addEventListener('click', event => {
     <p class="lead">${safe(pack.summary)}</p>
     <section aria-labelledby="filament-default-title">
       <div class="row spread">
-        <h3 id="filament-default-title">Default shopping list</h3>
+        <h3 id="filament-default-title">${bundle ? 'Included in the bundle' : 'Default shopping list'}</h3>
         <strong class="filament-total" id="filament-dialog-total">${safe(filamentPackTotal(pack))} for ${pack.recommended.length} rolls</strong>
       </div>
-      <p class="meta">Total includes VAT and excludes delivery and multibuy discounts.</p>
-      <ul class="filament-items" id="filament-default-list">${filamentRows(pack.recommended, pack.fixedFormat)}</ul>
+      <p class="meta">${bundle ? `${money(bundle.pence / 100 / bundle.kilograms)} per kg including VAT. Delivery is extra.` : 'Total includes VAT and excludes delivery and any extra basket discounts.'}</p>
+      ${bundle ? `<div class="filament-bundle"><a class="btn primary" ${external} href="${safe(bundle.url)}">Buy ${safe(bundle.name)} at Bambu UK <span aria-hidden="true">↗</span></a></div>` : ''}
+      <ul class="filament-items" id="filament-default-list">${filamentRows(pack.recommended, { fixedFormat: pack.fixedFormat, bundled: Boolean(bundle) })}</ul>
     </section>
     ${pack.optional?.length ? `<details class="filament-optionals">
-      <summary>Optional colours and swaps (${pack.optional.length})</summary>
+      <summary>${bundle ? 'Optional extra rolls' : 'Optional colours and swaps'} (${pack.optional.length})</summary>
       <ul class="filament-items">${filamentRows(pack.optional)}</ul>
     </details>` : ''}
     <section class="stack small-gap" aria-label="Printing and spool setup"><h3>Before you print</h3><ol class="filament-steps">${pack.steps.map(step => `<li>${safe(step)}</li>`).join('')}</ol></section>
