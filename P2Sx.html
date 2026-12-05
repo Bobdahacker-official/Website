@@ -65,7 +65,7 @@ dialog{width:min(700px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border
 .filament-pack {
   position: relative;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr auto auto;
   gap: 10px;
   width: 100%;
   height: 100%;
@@ -82,6 +82,8 @@ dialog{width:min(700px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border
 .filament-pack-arrow { position: absolute; top: 16px; right: 16px; color: var(--green); font-size: 1.15rem; line-height: 1; }
 .filament-pack .meta { line-height: 1.42; }
 .filament-pack-tags { gap: 5px; }
+.filament-total { color: var(--green); font-variant-numeric: tabular-nums; }
+.filament-pack .filament-total { padding-top: 7px; border-top: 1px solid var(--line); }
 .filament-spool-guide .two > div { border-top: 1px solid var(--line); padding-top: 12px; }
 .filament-spool-guide p { color: var(--sub); }
 .filament-item { padding: 12px 0; border-bottom: 1px solid var(--line); }
@@ -191,7 +193,7 @@ dialog{width:min(700px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border
   <div class="filament-hero">
     <div class="filament-hero-copy">
       <h1 id="filament-title">Bambu Filament</h1>
-      <p>Pick a pack for your project. Each has four default colours, optional swaps and direct Bambu UK links.</p>
+      <p>Pick four colours for your project. Compare pack totals and shop the exact spool or refill variants from Bambu UK.</p>
       <div class="row">
         <a class="btn primary" href="https://uk.store.bambulab.com/collections/bambu-lab-3d-printer-filament" target="_blank" rel="noopener noreferrer">Shop Bambu UK <span aria-hidden="true">↗</span></a>
         <a class="btn" href="https://uk.store.bambulab.com/collections/petg" target="_blank" rel="noopener noreferrer">Compare PETG <span aria-hidden="true">↗</span></a>
@@ -204,8 +206,9 @@ dialog{width:min(700px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border
   <div class="stack">
     <div class="row spread">
       <h2>Filament packs</h2>
-      <p class="meta">12 shopping lists</p>
+      <p class="meta" id="filament-pack-count"></p>
     </div>
+    <p class="meta">Bambu UK single-roll prices checked <time datetime="2026-12-05">5 December 2026</time>. Prices include VAT. Totals exclude delivery and multibuy discounts.</p>
     <ul class="three filament-packs" id="filament-packs" aria-label="Filament packs"></ul>
   </div>
   <section class="stack" aria-labelledby="filament-news-title">
@@ -618,57 +621,88 @@ const filamentSources = {
 };
 
 const filamentColours = {
-  basicWhite: { material: "PLA Basic", slug: "pla-basic-filament", colour: "Jade White", swatch: "#FFFFFF", size: "1 kg", spool: "40589883768892", refill: "40206189035580" },
-  basicBlack: { material: "PLA Basic", slug: "pla-basic-filament", colour: "Black", swatch: "#000000", size: "1 kg", spool: "40589883736124", refill: "40567645372476" },
-  basicRed: { material: "PLA Basic", slug: "pla-basic-filament", colour: "Red", swatch: "#C12E1F", size: "1 kg", spool: "40589883670588", refill: "40206189396028" },
-  basicBlue: { material: "PLA Basic", slug: "pla-basic-filament", colour: "Blue", swatch: "#0A2989", size: "1 kg", spool: "40630665674812", refill: "40206189101116" },
-  basicGreen: { material: "PLA Basic", slug: "pla-basic-filament", colour: "Bambu Green", swatch: "#00AE42", size: "1 kg", spool: "40621342294076", refill: "41465095782460" },
-  basicGray: { material: "PLA Basic", slug: "pla-basic-filament", colour: "Gray", swatch: "#8E9089", size: "1 kg", spool: "40674109751356", refill: "40206189133884" },
-  basicPumpkin: { material: "PLA Basic", slug: "pla-basic-filament", colour: "Pumpkin Orange", swatch: "#FF9016", size: "1 kg", spool: "566023328024743943", refill: "42301702012988" },
-  matteWhite: { material: "PLA Matte", slug: "pla-matte", colour: "Ivory White", swatch: "#FFFFFF", size: "1 kg", spool: "40589886062652", refill: "40215560814652" },
-  matteCharcoal: { material: "PLA Matte", slug: "pla-matte", colour: "Charcoal", swatch: "#252525", size: "1 kg", spool: "40589886128188", refill: "40215560978492" },
-  matteAsh: { material: "PLA Matte", slug: "pla-matte", colour: "Ash Gray", swatch: "#9B9EA0", size: "1 kg", spool: "40589886095420", refill: "40215560847420" },
-  matteMarine: { material: "PLA Matte", slug: "pla-matte", colour: "Marine Blue", swatch: "#0078BF", size: "1 kg", spool: "40589886193724", refill: "40215561175100" },
-  matteScarlet: { material: "PLA Matte", slug: "pla-matte", colour: "Scarlet Red", swatch: "#DE4343", size: "1 kg", spool: "40589886259260", refill: "40215561076796" },
-  matteTerracotta: { material: "PLA Matte", slug: "pla-matte", colour: "Terracotta", swatch: "#B86E52", size: "1 kg", refill: "563880021386412077" },
-  matteTan: { material: "PLA Matte", slug: "pla-matte", colour: "Desert Tan", swatch: "#E8DBB7", size: "1 kg", refill: "41553354326076" },
-  petgBlack: { material: "PETG Basic", slug: "petg-basic", colour: "Black", swatch: "#101315", size: "1 kg", refill: "703096127225905165", spool: "703096127225905171" },
-  petgGray: { material: "PETG Basic", slug: "petg-basic", colour: "Gray", swatch: "#8D9293", size: "1 kg", spool: "703096127225905195", refill: "703096127225905189" },
-  petgPine: { material: "PETG Basic", slug: "petg-basic", colour: "Pine Green", swatch: "#285347", size: "1 kg", refill: "738163919841108000", spool: "738163919841108006" },
-  petgMisty: { material: "PETG Basic", slug: "petg-basic", colour: "Misty Blue", swatch: "#819DAD", size: "1 kg", spool: "738163919841107994", refill: "738163919841107988" },
-  petgAvocado: { material: "PETG Matte", slug: "petg-matte", colour: "Avocado Green", swatch: "#829A59", size: "1 kg", spool: "775963644822290524", refill: "775963644822290518" },
-  petgBabyBlue: { material: "PETG Matte", slug: "petg-matte", colour: "Baby Blue", swatch: "#93C6DB", size: "1 kg", spool: "775963644822290512", refill: "775963644822290506" },
-  petgViolet: { material: "PETG Matte", slug: "petg-matte", colour: "Violet", swatch: "#9A80BB", size: "1 kg", refill: "775963644822290494", spool: "775963644822290500" },
-  clearPetg: { material: "PETG Translucent", slug: "petg-translucent", colour: "Clear", swatch: "#E3E9E6", size: "1 kg", spool: "41525579284540", refill: "41763634479164" },
-  absBlack: { material: "ABS", slug: "abs-filament", colour: "Black", swatch: "#000000", size: "1 kg", spool: "40671647957052", refill: "40206187561020" },
-  absWhite: { material: "ABS", slug: "abs-filament", colour: "White", swatch: "#FFFFFF", size: "1 kg", spool: "40671648022588", refill: "40206187593788" },
-  absSilver: { material: "ABS", slug: "abs-filament", colour: "Silver", swatch: "#87909A", size: "1 kg", spool: "40654454849596", refill: "42134916956220" },
-  absNavy: { material: "ABS", slug: "abs-filament", colour: "Navy Blue", swatch: "#0C2340", size: "1 kg", refill: "42058066001980" },
-  absOrange: { material: "ABS", slug: "abs-filament", colour: "Orange", swatch: "#FF6A13", size: "1 kg", refill: "41905581916220" },
-  asaRed: { material: "ASA", slug: "asa-filament", colour: "Red", swatch: "#E02928", size: "1 kg", spool: "40661381709884" },
-  glassOrange: { material: "ABS-GF", slug: "abs-gf", colour: "Orange", swatch: "#F48438", size: "1 kg", spool: "41446246514748" },
-  tpuGray: { material: "TPU 95A HF", slug: "tpu-95a-hf", colour: "Gray", swatch: "#898D8D", size: "1 kg", spool: "40815123497020" },
-  tpuBlue: { material: "TPU 95A HF", slug: "tpu-95a-hf", colour: "Blue", swatch: "#0072CE", size: "1 kg", spool: "40815123562556" },
-  amsNeon: { material: "TPU for AMS", slug: "tpu-for-ams", colour: "Neon Green", swatch: "#90FF1A", size: "1 kg", spool: "532448685015679005" },
-  amsRed: { material: "TPU for AMS", slug: "tpu-for-ams", colour: "Red", swatch: "#ED0000", size: "1 kg", spool: "532448685015678987" },
-  amsWhite: { material: "TPU for AMS", slug: "tpu-for-ams", colour: "White", swatch: "#FFFFFF", size: "1 kg", spool: "532448685015679011" },
-  silkNeon: { material: "PLA Silk Multi-Color", slug: "pla-silk-multi-color", colour: "Neon City", swatch: "#0047BB #EF60A3", size: "1 kg", spool: "40919165173820" },
-  silkRose: { material: "PLA Silk Multi-Color", slug: "pla-silk-multi-color", colour: "Gilded Rose", swatch: "#DE5288 #FF9425", size: "1 kg", spool: "40919165108284" },
-  silkCandy: { material: "PLA Silk+", slug: "pla-silk-upgrade", colour: "Candy Red", swatch: "#C91C36", size: "1 kg", spool: "542503112727244848" },
-  metalGold: { material: "PLA Metal", slug: "pla-metal", colour: "Iridium Gold Metallic", swatch: "#B39B84", size: "1 kg", spool: "40645122981948" },
-  metalIron: { material: "PLA Metal", slug: "pla-metal", colour: "Iron Gray Metallic", swatch: "#43403D", size: "1 kg", spool: "40645122949180" },
-  gradientCitrus: { material: "PLA Basic Gradient", slug: "pla-basic-gradient", colour: "Pink Citrus", swatch: "#F2A0BA #FED16C", size: "1 kg", spool: "545400458347720721" },
-  cfLava: { material: "PLA-CF", slug: "pla-cf", colour: "Lava Gray", swatch: "#4D5054", size: "1 kg", refill: "42285570261052", spool: "40625708236860" },
-  cfJeans: { material: "PLA-CF", slug: "pla-cf", colour: "Jeans Blue", swatch: "#6E88BC", size: "1 kg", spool: "40625708204092" },
-  petgCfBlack: { material: "PETG-CF", slug: "petg-cf", colour: "Black", swatch: "#000000", size: "1 kg", refill: "42116716920892", spool: "40594018926652" },
-  petgCfGreen: { material: "PETG-CF", slug: "petg-cf", colour: "Malachite Green", swatch: "#16B08E", size: "1 kg", spool: "40670134009916" },
-  nylonBlack: { material: "PAHT-CF", slug: "paht-cf", colour: "Black", swatch: "#000000", size: "0.5 kg", spool: "40567647567932" },
-  supportNature: { material: "Support for PLA/PETG", slug: "support-for-pla-petg", colour: "Nature", swatch: "#E2D9BA", size: "0.5 kg", spool: "41877241462844" },
-  pvaClear: { material: "PVA", slug: "pva", colour: "Clear", swatch: "#F0F1A8", size: "0.5 kg", spool: "41144173920316" },
-  absSupportWhite: { material: "Support for ABS", slug: "support-for-abs", colour: "White", swatch: "#F6F6F2", size: "0.5 kg", spool: "42007984898108" },
+  basicWhite: { material: "PLA Basic", slug: "pla-basic-filament", colour: "Jade White", swatch: "#FFFFFF", size: "1 kg", spool: { id: "40589883768892", pence: 1699 }, refill: { id: "40206189035580", pence: 1399 } },
+  basicBlack: { material: "PLA Basic", slug: "pla-basic-filament", colour: "Black", swatch: "#000000", size: "1 kg", spool: { id: "40589883736124", pence: 1699 }, refill: { id: "40567645372476", pence: 1399 } },
+  basicRed: { material: "PLA Basic", slug: "pla-basic-filament", colour: "Red", swatch: "#C12E1F", size: "1 kg", spool: { id: "40589883670588", pence: 1699 }, refill: { id: "40206189396028", pence: 1399 } },
+  basicBlue: { material: "PLA Basic", slug: "pla-basic-filament", colour: "Blue", swatch: "#0A2989", size: "1 kg", spool: { id: "40630665674812", pence: 1699 }, refill: { id: "40206189101116", pence: 1399 } },
+  basicGreen: { material: "PLA Basic", slug: "pla-basic-filament", colour: "Bambu Green", swatch: "#00AE42", size: "1 kg", spool: { id: "40621342294076", pence: 1699 }, refill: { id: "41465095782460", pence: 1399 } },
+  basicGray: { material: "PLA Basic", slug: "pla-basic-filament", colour: "Gray", swatch: "#8E9089", size: "1 kg", spool: { id: "40674109751356", pence: 1699 }, refill: { id: "40206189133884", pence: 1399 } },
+  basicPumpkin: { material: "PLA Basic", slug: "pla-basic-filament", colour: "Pumpkin Orange", swatch: "#FF9016", size: "1 kg", spool: { id: "566023328024743943", pence: 1699 }, refill: { id: "42301702012988", pence: 1399 } },
+  matteWhite: { material: "PLA Matte", slug: "pla-matte", colour: "Ivory White", swatch: "#FFFFFF", size: "1 kg", spool: { id: "40589886062652", pence: 1699 }, refill: { id: "40215560814652", pence: 1399 } },
+  matteCharcoal: { material: "PLA Matte", slug: "pla-matte", colour: "Charcoal", swatch: "#252525", size: "1 kg", spool: { id: "40589886128188", pence: 1699 }, refill: { id: "40215560978492", pence: 1399 } },
+  matteAsh: { material: "PLA Matte", slug: "pla-matte", colour: "Ash Gray", swatch: "#9B9EA0", size: "1 kg", spool: { id: "40589886095420", pence: 1699 }, refill: { id: "40215560847420", pence: 1399 } },
+  matteMarine: { material: "PLA Matte", slug: "pla-matte", colour: "Marine Blue", swatch: "#0078BF", size: "1 kg", spool: { id: "40589886193724", pence: 1699 }, refill: { id: "40215561175100", pence: 1399 } },
+  matteScarlet: { material: "PLA Matte", slug: "pla-matte", colour: "Scarlet Red", swatch: "#DE4343", size: "1 kg", spool: { id: "40589886259260", pence: 1699 }, refill: { id: "40215561076796", pence: 1399 } },
+  matteTerracotta: { material: "PLA Matte", slug: "pla-matte", colour: "Terracotta", swatch: "#B86E52", size: "1 kg", refill: { id: "563880021386412077", pence: 1399 } },
+  matteTan: { material: "PLA Matte", slug: "pla-matte", colour: "Desert Tan", swatch: "#E8DBB7", size: "1 kg", refill: { id: "41553354326076", pence: 1399 } },
+  petgBlack: { material: "PETG Basic", slug: "petg-basic", colour: "Black", swatch: "#101315", size: "1 kg", refill: { id: "703096127225905165", pence: 1299 }, spool: { id: "703096127225905171", pence: 1599 } },
+  petgGray: { material: "PETG Basic", slug: "petg-basic", colour: "Gray", swatch: "#8D9293", size: "1 kg", spool: { id: "703096127225905195", pence: 1599 }, refill: { id: "703096127225905189", pence: 1299 } },
+  petgPine: { material: "PETG Basic", slug: "petg-basic", colour: "Pine Green", swatch: "#285347", size: "1 kg", refill: { id: "738163919841108000", pence: 1299 }, spool: { id: "738163919841108006", pence: 1599 } },
+  petgMisty: { material: "PETG Basic", slug: "petg-basic", colour: "Misty Blue", swatch: "#819DAD", size: "1 kg", spool: { id: "738163919841107994", pence: 1599 }, refill: { id: "738163919841107988", pence: 1299 } },
+  petgAvocado: { material: "PETG Matte", slug: "petg-matte", colour: "Avocado Green", swatch: "#829A59", size: "1 kg", spool: { id: "775963644822290524", pence: 1599 }, refill: { id: "775963644822290518", pence: 1299 } },
+  petgBabyBlue: { material: "PETG Matte", slug: "petg-matte", colour: "Baby Blue", swatch: "#93C6DB", size: "1 kg", spool: { id: "775963644822290512", pence: 1599 }, refill: { id: "775963644822290506", pence: 1299 } },
+  petgViolet: { material: "PETG Matte", slug: "petg-matte", colour: "Violet", swatch: "#9A80BB", size: "1 kg", refill: { id: "775963644822290494", pence: 1299 }, spool: { id: "775963644822290500", pence: 1599 } },
+  clearPetg: { material: "PETG Translucent", slug: "petg-translucent", colour: "Clear", swatch: "#E3E9E6", size: "1 kg", spool: { id: "41525579284540", pence: 1699 }, refill: { id: "41763634479164", pence: 1399 } },
+  absBlack: { material: "ABS", slug: "abs-filament", colour: "Black", swatch: "#000000", size: "1 kg", spool: { id: "40671647957052", pence: 1699 }, refill: { id: "40206187561020", pence: 1399 } },
+  absWhite: { material: "ABS", slug: "abs-filament", colour: "White", swatch: "#FFFFFF", size: "1 kg", spool: { id: "40671648022588", pence: 1699 }, refill: { id: "40206187593788", pence: 1399 } },
+  absSilver: { material: "ABS", slug: "abs-filament", colour: "Silver", swatch: "#87909A", size: "1 kg", spool: { id: "40654454849596", pence: 1699 }, refill: { id: "42134916956220", pence: 1399 } },
+  absNavy: { material: "ABS", slug: "abs-filament", colour: "Navy Blue", swatch: "#0C2340", size: "1 kg", refill: { id: "42058066001980", pence: 1399 } },
+  absOrange: { material: "ABS", slug: "abs-filament", colour: "Orange", swatch: "#FF6A13", size: "1 kg", refill: { id: "41905581916220", pence: 1399 } },
+  asaRed: { material: "ASA", slug: "asa-filament", colour: "Red", swatch: "#E02928", size: "1 kg", spool: { id: "40661381709884", pence: 1679 } },
+  glassOrange: { material: "ABS-GF", slug: "abs-gf", colour: "Orange", swatch: "#F48438", size: "1 kg", spool: { id: "41446246514748", pence: 1679 } },
+  tpuGray: { material: "TPU 95A HF", slug: "tpu-95a-hf", colour: "Gray", swatch: "#898D8D", size: "1 kg", spool: { id: "40815123497020", pence: 2339 } },
+  tpuBlue: { material: "TPU 95A HF", slug: "tpu-95a-hf", colour: "Blue", swatch: "#0072CE", size: "1 kg", spool: { id: "40815123562556", pence: 2339 } },
+  amsNeon: { material: "TPU for AMS", slug: "tpu-for-ams", colour: "Neon Green", swatch: "#90FF1A", size: "1 kg", spool: { id: "532448685015679005", pence: 2099 } },
+  amsRed: { material: "TPU for AMS", slug: "tpu-for-ams", colour: "Red", swatch: "#ED0000", size: "1 kg", spool: { id: "532448685015678987", pence: 2099 } },
+  amsWhite: { material: "TPU for AMS", slug: "tpu-for-ams", colour: "White", swatch: "#FFFFFF", size: "1 kg", spool: { id: "532448685015679011", pence: 2099 } },
+  silkNeon: { material: "PLA Silk Multi-Color", slug: "pla-silk-multi-color", colour: "Neon City", swatch: "#0047BB #EF60A3", size: "1 kg", spool: { id: "40919165173820", pence: 2299 } },
+  silkRose: { material: "PLA Silk Multi-Color", slug: "pla-silk-multi-color", colour: "Gilded Rose", swatch: "#DE5288 #FF9425", size: "1 kg", spool: { id: "40919165108284", pence: 2299 } },
+  silkCandy: { material: "PLA Silk+", slug: "pla-silk-upgrade", colour: "Candy Red", swatch: "#C91C36", size: "1 kg", spool: { id: "542503112727244848", pence: 1699 } },
+  metalGold: { material: "PLA Metal", slug: "pla-metal", colour: "Iridium Gold Metallic", swatch: "#B39B84", size: "1 kg", spool: { id: "40645122981948", pence: 2299 } },
+  metalIron: { material: "PLA Metal", slug: "pla-metal", colour: "Iron Gray Metallic", swatch: "#43403D", size: "1 kg", spool: { id: "40645122949180", pence: 2299 } },
+  gradientCitrus: { material: "PLA Basic Gradient", slug: "pla-basic-gradient", colour: "Pink Citrus", swatch: "#F2A0BA #FED16C", size: "1 kg", spool: { id: "545400458347720721", pence: 2299 } },
+  cfLava: { material: "PLA-CF", slug: "pla-cf", colour: "Lava Gray", swatch: "#4D5054", size: "1 kg", refill: { id: "42285570261052", pence: 2899 }, spool: { id: "40625708236860", pence: 3299 } },
+  cfJeans: { material: "PLA-CF", slug: "pla-cf", colour: "Jeans Blue", swatch: "#6E88BC", size: "1 kg", spool: { id: "40625708204092", pence: 3299 } },
+  petgCfBlack: { material: "PETG-CF", slug: "petg-cf", colour: "Black", swatch: "#000000", size: "1 kg", refill: { id: "42116716920892", pence: 2899 }, spool: { id: "40594018926652", pence: 3299 } },
+  petgCfGreen: { material: "PETG-CF", slug: "petg-cf", colour: "Malachite Green", swatch: "#16B08E", size: "1 kg", spool: { id: "40670134009916", pence: 3299 } },
+  nylonBlack: { material: "PAHT-CF", slug: "paht-cf", colour: "Black", swatch: "#000000", size: "0.5 kg", spool: { id: "40567647567932", pence: 2759 } },
+  supportNature: { material: "Support for PLA/PETG", slug: "support-for-pla-petg", colour: "Nature", swatch: "#E2D9BA", size: "0.5 kg", spool: { id: "41877241462844", pence: 1859 } },
+  pvaClear: { material: "PVA", slug: "pva", colour: "Clear", swatch: "#F0F1A8", size: "0.5 kg", spool: { id: "41144173920316", pence: 2159 } },
+  absSupportWhite: { material: "Support for ABS", slug: "support-for-abs", colour: "White", swatch: "#F6F6F2", size: "0.5 kg", spool: { id: "42007984898108", pence: 839 } },
 };
 
+const essentialsRolls = [
+  ['basicWhite', '1 roll', 'Jade White PLA Basic for labels, organisers and general prints.'],
+  ['basicGray', '1 roll', 'Gray PLA Basic makes small details easy to see on prototypes and fit checks.'],
+  ['petgBlack', '1 roll', 'Black PETG Basic for clips, brackets and practical repairs.'],
+  ['petgAvocado', '1 roll', 'Avocado Green PETG Matte for a splash of colour on trays, planters and cases.']
+];
+const essentialsPresetNote = 'Use the matching preset for each material. Follow the PETG product guides for drying and plate choice.';
+const essentialsGuides = ['spool', 'petgBasic', 'petgMatte', 'bulk'];
+
 const filamentPacks = [
+  {
+    title: 'Essentials',
+    summary: 'Two everyday PLA rolls and two PETG rolls, each on a reusable spool.',
+    recommended: essentialsRolls,
+    fixedFormat: 'spool',
+    steps: [
+      'Each roll arrives mounted. Keep the empty spools for future refills.',
+      essentialsPresetNote
+    ],
+    sources: essentialsGuides
+  },
+  {
+    title: 'Essentials Refill',
+    summary: 'The same four PLA and PETG colours as refill coils for the spools you already own.',
+    recommended: essentialsRolls,
+    fixedFormat: 'refill',
+    steps: [
+      'Fit each coil onto an empty compatible Bambu spool before loading it. Lock the spool halves together before removing the retaining ties.',
+      essentialsPresetNote
+    ],
+    sources: essentialsGuides
+  },
   {
     title: '3D Printing 3D Printers',
     summary: 'Four ABS colours for structural parts, covers and accents on a Voron-style build.',
@@ -903,6 +937,20 @@ const filamentPacks = [
 ];
 
 const filamentGrid = one('#filament-packs');
+one('#filament-pack-count').textContent = `${filamentPacks.length} shopping lists`;
+
+function filamentFormat(shade, requestedFormat) {
+  return requestedFormat ?? (shade.spool ? 'spool' : 'refill');
+}
+
+function filamentPackTotal(pack) {
+  const pence = pack.recommended.reduce((total, [key, , , preferredFormat]) => {
+    const shade = filamentColours[key];
+    const format = filamentFormat(shade, pack.fixedFormat ?? preferredFormat);
+    return total + shade[format].pence;
+  }, 0);
+  return money(pence / 100);
+}
 
 function filamentSwatch({ swatch }) {
   const colours = swatch.split(' ');
@@ -912,7 +960,7 @@ function filamentSwatch({ swatch }) {
 
 filamentGrid.innerHTML = filamentPacks.map((pack, index) => `
   <li>
-    <button class="filament-pack" type="button" data-filament-pack="${index}" aria-haspopup="dialog" aria-labelledby="filament-pack-name-${index}" aria-describedby="filament-pack-desc-${index}">
+    <button class="filament-pack" type="button" data-filament-pack="${index}" aria-haspopup="dialog" aria-labelledby="filament-pack-name-${index}" aria-describedby="filament-pack-desc-${index} filament-pack-total-${index}">
       <span class="filament-pack-title" id="filament-pack-name-${index}">${safe(pack.title)}</span>
       <span class="filament-pack-arrow" aria-hidden="true">↗</span>
       <span class="meta" id="filament-pack-desc-${index}">${safe(pack.summary)}</span>
@@ -920,22 +968,24 @@ filamentGrid.innerHTML = filamentPacks.map((pack, index) => `
         const shade = filamentColours[key];
         return `<span class="tag">${filamentSwatch(shade)}${safe(shade.colour)}</span>`;
       }).join('')}</span>
+      <span class="row filament-total" id="filament-pack-total-${index}"><strong>${safe(filamentPackTotal(pack))}</strong><span class="meta">for ${pack.recommended.length} rolls</span></span>
     </button>
   </li>
 `).join('');
 
 function filamentBuyLink(shade, format, primary) {
-  const variant = shade[format];
+  const { id, pence } = shade[format];
   const label = format === 'spool' ? 'With spool' : 'Refill';
-  const url = `${bambuUk}/products/${shade.slug}?skr=yes&id=${variant}`;
-  const accessibleLabel = `${shade.material} ${shade.colour}, ${shade.size}, ${label.toLowerCase()} at Bambu UK`;
-  return `<a class="btn small filament-buy-link${primary ? ' primary' : ''}" ${external} href="${safe(url)}" aria-label="${safe(accessibleLabel)}">${label} <span aria-hidden="true">↗</span></a>`;
+  const price = money(pence / 100);
+  const url = `${bambuUk}/products/${shade.slug}?skr=yes&id=${id}`;
+  const accessibleLabel = `${shade.material} ${shade.colour}, ${shade.size}, ${label.toLowerCase()}, ${price} at Bambu UK`;
+  return `<a class="btn small filament-buy-link${primary ? ' primary' : ''}" ${external} href="${safe(url)}" aria-label="${safe(accessibleLabel)}">${label} · ${safe(price)} <span aria-hidden="true">↗</span></a>`;
 }
 
-function filamentRows(rows) {
+function filamentRows(rows, fixedFormat) {
   return rows.map(([key, amount, note, preferredFormat]) => {
     const shade = filamentColours[key];
-    const first = preferredFormat || (shade.spool ? 'spool' : 'refill');
+    const first = filamentFormat(shade, fixedFormat ?? preferredFormat);
     const second = first === 'spool' ? 'refill' : 'spool';
     return `<li class="filament-item">
       <div class="row spread">
@@ -944,7 +994,7 @@ function filamentRows(rows) {
       </div>
       <p class="meta">${safe(shade.material)} · ${safe(shade.size)}</p>
       <p>${safe(note)}</p>
-      <div class="row filament-buy">${filamentBuyLink(shade, first, true)}${shade[second] ? filamentBuyLink(shade, second, false) : ''}</div>
+      <div class="row filament-buy">${filamentBuyLink(shade, first, true)}${!fixedFormat && shade[second] ? filamentBuyLink(shade, second, false) : ''}</div>
     </li>`;
   }).join('');
 }
@@ -960,14 +1010,17 @@ filamentGrid.addEventListener('click', event => {
   openDialog(pack.title, `<div class="stack filament-dialog">
     <p class="lead">${safe(pack.summary)}</p>
     <section aria-labelledby="filament-default-title">
-      <h3 id="filament-default-title">Default shopping list</h3>
-      <p class="meta">The highlighted link is the suggested format. Refill links require an empty compatible spool.</p>
-      <ul class="filament-items" id="filament-default-list">${filamentRows(pack.recommended)}</ul>
+      <div class="row spread">
+        <h3 id="filament-default-title">Default shopping list</h3>
+        <strong class="filament-total" id="filament-dialog-total">${safe(filamentPackTotal(pack))} for ${pack.recommended.length} rolls</strong>
+      </div>
+      <p class="meta">Total includes VAT and excludes delivery and multibuy discounts.</p>
+      <ul class="filament-items" id="filament-default-list">${filamentRows(pack.recommended, pack.fixedFormat)}</ul>
     </section>
-    <details class="filament-optionals">
+    ${pack.optional?.length ? `<details class="filament-optionals">
       <summary>Optional colours and swaps (${pack.optional.length})</summary>
       <ul class="filament-items">${filamentRows(pack.optional)}</ul>
-    </details>
+    </details>` : ''}
     <section class="stack small-gap" aria-label="Printing and spool setup"><h3>Before you print</h3><ol class="filament-steps">${pack.steps.map(step => `<li>${safe(step)}</li>`).join('')}</ol></section>
     <section class="stack small-gap" aria-label="Guides and accessories"><h3>Guides and accessories</h3><div class="row filament-sources">${guides}</div></section>
   </div>`);
