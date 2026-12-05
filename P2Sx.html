@@ -683,6 +683,32 @@ const essentialsGuides = ['spool', 'petgBasic', 'petgMatte', 'bulk'];
 
 const filamentPacks = [
   {
+    title: 'Low Price Pack',
+    summary: 'Bambu’s four-roll PLA Basic bundle with Black, Jade White, Gray and Bambu Green. Spools included.',
+    bundle: {
+      name: 'PLA Basic Starter Classic Pack',
+      url: bambuUk + '/products/pla-basic-beginner-s-filament-pack?skr=yes&id=630662806526054404',
+      pence: 4076,
+      separatePence: 6796,
+      kilograms: 4
+    },
+    recommended: [
+      ['basicBlack', 'With spool', 'Use for general parts and test runs.'],
+      ['basicWhite', 'With spool', 'Use for labels, tests and light-coloured parts.'],
+      ['basicGray', 'With spool', 'A neutral for prototypes, tool holders and reprints.'],
+      ['basicGreen', 'With spool', 'Use the bright accent for handles, colour coding and gifts.']
+    ],
+    optional: [
+      ['basicPumpkin', 'Extra accent', 'Add a Pumpkin Orange refill for labels or colour coding if you have a spare spool.', 'refill'],
+      ['petgBlack', 'Functional roll', 'Choose this if you have a PETG job coming up.', 'refill']
+    ],
+    steps: [
+      'All four rolls arrive mounted and use the PLA Basic preset. Load the colours you need and keep the empty spools for future refills.',
+      'Check the delivered total on the bundle page before ordering.'
+    ],
+    sources: ['bulk', 'spool']
+  },
+  {
     title: 'Essentials',
     summary: 'Two everyday PLA rolls and two PETG rolls, each on a reusable spool.',
     recommended: essentialsRolls,
@@ -761,31 +787,6 @@ const filamentPacks = [
       'Follow the PETG product instructions for drying and plate choice. Let the plate cool before removing PETG.'
     ],
     sources: ['petgMatte', 'spool', 'drying']
-  },
-  {
-    title: 'Low Price Pack',
-    summary: 'Bambu’s four-roll PLA Basic bundle with Black, Jade White, Gray and Bambu Green. Spools included.',
-    bundle: {
-      name: 'PLA Basic Starter Classic Pack',
-      url: bambuUk + '/products/pla-basic-beginner-s-filament-pack',
-      pence: 4076,
-      kilograms: 4
-    },
-    recommended: [
-      ['basicBlack', 'With spool', 'Use for general parts and test runs.'],
-      ['basicWhite', 'With spool', 'Use for labels, tests and light-coloured parts.'],
-      ['basicGray', 'With spool', 'A neutral for prototypes, tool holders and reprints.'],
-      ['basicGreen', 'With spool', 'Use the bright accent for handles, colour coding and gifts.']
-    ],
-    optional: [
-      ['basicPumpkin', 'Extra accent', 'Add a Pumpkin Orange refill for labels or colour coding if you have a spare spool.', 'refill'],
-      ['petgBlack', 'Functional roll', 'Choose this if you have a PETG job coming up.', 'refill']
-    ],
-    steps: [
-      'All four rolls arrive mounted and use the PLA Basic preset. Load the colours you need and keep the empty spools for future refills.',
-      'Check the delivered total on the bundle page before ordering.'
-    ],
-    sources: ['bulk', 'spool']
   },
   {
     title: 'Outdoor Pack',
@@ -1024,7 +1025,10 @@ filamentGrid.addEventListener('click', event => {
         <strong class="filament-total" id="filament-dialog-total">${safe(filamentPackTotal(pack))} for ${pack.recommended.length} rolls</strong>
       </div>
       <p class="meta">${bundle ? `${money(bundle.pence / 100 / bundle.kilograms)} per kg including VAT. Delivery is extra.` : 'Total includes VAT and excludes delivery and any extra basket discounts.'}</p>
-      ${bundle ? `<div class="filament-bundle"><a class="btn primary" ${external} href="${safe(bundle.url)}">Buy ${safe(bundle.name)} at Bambu UK <span aria-hidden="true">↗</span></a></div>` : ''}
+      ${bundle ? `<div class="stack small-gap filament-bundle">
+        <div><a class="btn primary" ${external} href="${safe(bundle.url)}" aria-label="Buy ${safe(bundle.name)} for ${safe(filamentPackTotal(pack))} at Bambu UK">Buy bundle at Bambu UK · ${safe(filamentPackTotal(pack))} <span aria-hidden="true">↗</span></a></div>
+        <p class="meta">Bambu’s ${safe(money(bundle.separatePence / 100))} “Total Value” is the price of buying the four rolls separately.</p>
+      </div>` : ''}
       <ul class="filament-items" id="filament-default-list">${filamentRows(pack.recommended, { fixedFormat: pack.fixedFormat, bundled: Boolean(bundle) })}</ul>
     </section>
     ${pack.optional?.length ? `<details class="filament-optionals">
