@@ -1,135 +1,136 @@
-# VDS â Visual Development Studio for CatWeb
+# VDS — Visual Development Studio for CatWeb
 # CatLang script; compile with: cpile --catui vds.catui vds.cat -o build/vds.json
 
 script "vds":
     on loaded:
         CURRENT_VIEW = "home"
         BLOCK_STACK = "Add a block from the palette to start building."
-        USER_NAME = get_username()
-        set_text(page.WelcomeLabel, "Welcome to VDS, {USER_NAME}")
-        set_text(page.BlockStack, BLOCK_STACK)
-        hide(page.StudioPage)
-        hide(page.TemplatesPage)
-        hide(page.LearnPage)
+        USER_NAME = getUsername()
+        LOOK_SET_TEXT(page.Root.WelcomeLabel, "Welcome to VDS, {USER_NAME}")
+        LOOK_SET_TEXT(page.Root.ProfileLabel, USER_NAME)
+        LOOK_SET_TEXT(page.Root.BlockStack, BLOCK_STACK)
+        hide(page.Root.StudioPage)
+        hide(page.Root.TemplatesPage)
+        hide(page.Root.LearnPage)
 
         # Shared projects arrive in the CatWeb URL as ?c=<CatLang text>.
-        SHARED_CODE = get_query("c")
+        SHARED_CODE = getQueryParam("c")
         if neq(SHARED_CODE, ""):
-            show(page.StudioPage)
-            hide(page.HomePage)
-            set_text(page.CodeInput, SHARED_CODE)
-            set_text(page.ProjectTitle, "Shared CatWeb project")
-            set_text(page.ShareStatus, "Loaded code from this VDS share link.")
+            show(page.Root.StudioPage)
+            hide(page.Root.HomePage)
+            LOOK_SET_TEXT(page.Root.CodeInput, SHARED_CODE)
+            LOOK_SET_TEXT(page.Root.ProjectTitle, "Shared CatWeb project")
+            LOOK_SET_TEXT(page.Root.ShareStatus, "Loaded code from this VDS share link.")
             CURRENT_VIEW = "studio"
 
         # Remember a small local project counter using CatWeb cookies.
-        VISITS = get_cookie("vds_visits")
+        VISITS = getCookie("vds_visits")
         if not_exists(VISITS):
             VISITS = 0
-        inc_cookie("vds_visits", 1)
+        COOKIE_INC("vds_visits", 1)
 
-    on pressed(page.NavHome):
-        show(page.HomePage)
-        hide(page.StudioPage)
-        hide(page.TemplatesPage)
-        hide(page.LearnPage)
+    on pressed(page.Root.NavHome):
+        show(page.Root.HomePage)
+        hide(page.Root.StudioPage)
+        hide(page.Root.TemplatesPage)
+        hide(page.Root.LearnPage)
         CURRENT_VIEW = "home"
 
-    on pressed(page.HomeStart):
-        hide(page.HomePage)
-        show(page.StudioPage)
+    on pressed(page.Root.HomeStart):
+        hide(page.Root.HomePage)
+        show(page.Root.StudioPage)
         CURRENT_VIEW = "studio"
 
-    on pressed(page.HomeTemplates):
-        hide(page.HomePage)
-        show(page.TemplatesPage)
+    on pressed(page.Root.HomeTemplates):
+        hide(page.Root.HomePage)
+        show(page.Root.TemplatesPage)
         CURRENT_VIEW = "templates"
 
-    on pressed(page.NavStudio):
-        hide(page.HomePage)
-        show(page.StudioPage)
-        hide(page.TemplatesPage)
-        hide(page.LearnPage)
+    on pressed(page.Root.NavStudio):
+        hide(page.Root.HomePage)
+        show(page.Root.StudioPage)
+        hide(page.Root.TemplatesPage)
+        hide(page.Root.LearnPage)
         CURRENT_VIEW = "studio"
 
-    on pressed(page.NavTemplates):
-        hide(page.HomePage)
-        hide(page.StudioPage)
-        show(page.TemplatesPage)
-        hide(page.LearnPage)
+    on pressed(page.Root.NavTemplates):
+        hide(page.Root.HomePage)
+        hide(page.Root.StudioPage)
+        show(page.Root.TemplatesPage)
+        hide(page.Root.LearnPage)
         CURRENT_VIEW = "templates"
 
-    on pressed(page.NavLearn):
-        hide(page.HomePage)
-        hide(page.StudioPage)
-        hide(page.TemplatesPage)
-        show(page.LearnPage)
+    on pressed(page.Root.NavLearn):
+        hide(page.Root.HomePage)
+        hide(page.Root.StudioPage)
+        hide(page.Root.TemplatesPage)
+        show(page.Root.LearnPage)
         CURRENT_VIEW = "learn"
 
-    on pressed(page.AddEventBlock):
-        add_block("when website loaded")
+    on pressed(page.Root.AddEventBlock):
+        func_run("add_block", "when website loaded")
 
-    on pressed(page.AddTextBlock):
-        add_block("set text to ...")
+    on pressed(page.Root.AddTextBlock):
+        func_run("add_block", "set text to ...")
 
-    on pressed(page.AddShowBlock):
-        add_block("make visible ...")
+    on pressed(page.Root.AddShowBlock):
+        func_run("add_block", "make visible ...")
 
-    on pressed(page.AddHideBlock):
-        add_block("make invisible ...")
+    on pressed(page.Root.AddHideBlock):
+        func_run("add_block", "make invisible ...")
 
-    on pressed(page.AddIfBlock):
-        add_block("if ... then")
+    on pressed(page.Root.AddIfBlock):
+        func_run("add_block", "if ... then")
 
-    on pressed(page.AddRepeatBlock):
-        add_block("repeat ... times")
+    on pressed(page.Root.AddRepeatBlock):
+        func_run("add_block", "repeat ... times")
 
-    on pressed(page.ClearBlocks):
+    on pressed(page.Root.ClearBlocks):
         BLOCK_STACK = "Add a block from the palette to start building."
-        set_text(page.BlockStack, BLOCK_STACK)
+        LOOK_SET_TEXT(page.Root.BlockStack, BLOCK_STACK)
 
-    on pressed(page.LoadCode):
-        SHARED_CODE = get_text(page.CodeInput)
+    on pressed(page.Root.LoadCode):
+        SHARED_CODE = INPUT_GET_TEXT(page.Root.CodeInput)
         if neq(SHARED_CODE, ""):
-            set_text(page.ShareStatus, "CatLang loaded into this project.")
-            set_text(page.PreviewTitle, "VDS project preview")
-            set_text(page.PreviewBody, "Your CatLang is ready to compile with Catpile and import into CatWeb.")
+            LOOK_SET_TEXT(page.Root.ShareStatus, "CatLang loaded into this project.")
+            LOOK_SET_TEXT(page.Root.PreviewTitle, "VDS project preview")
+            LOOK_SET_TEXT(page.Root.PreviewBody, "Your CatLang is ready to compile with Catpile and import into CatWeb.")
         else:
-            set_text(page.ShareStatus, "Paste CatLang into the code field first.")
+            LOOK_SET_TEXT(page.Root.ShareStatus, "Paste CatLang into the code field first.")
 
-    on pressed(page.MakeShareLink):
-        SHARED_CODE = get_text(page.CodeInput)
+    on pressed(page.Root.MakeShareLink):
+        SHARED_CODE = INPUT_GET_TEXT(page.Root.CodeInput)
         if neq(SHARED_CODE, ""):
             SHARE_URL = "vds.rbx?c={SHARED_CODE}"
-            set_text(page.ShareLink, SHARE_URL)
-            set_text(page.ShareStatus, "Share URL prepared. Copy the text above into CatWeb.")
+            LOOK_SET_TEXT(page.Root.ShareLink, SHARE_URL)
+            LOOK_SET_TEXT(page.Root.ShareStatus, "Share URL prepared. Copy the text above into CatWeb.")
         else:
-            set_text(page.ShareStatus, "Add code before making a share link.")
+            LOOK_SET_TEXT(page.Root.ShareStatus, "Add code before making a share link.")
 
-    on pressed(page.TemplatePortfolio):
-        set_text(page.ProjectTitle, "Portfolio starter")
-        set_text(page.CodeInput, "on loaded:")
-        show(page.StudioPage)
-        hide(page.HomePage)
-        hide(page.TemplatesPage)
-        hide(page.LearnPage)
-        set_text(page.ShareStatus, "Portfolio starter loaded. Edit the code, then make a share link.")
+    on pressed(page.Root.TemplatePortfolio):
+        LOOK_SET_TEXT(page.Root.ProjectTitle, "Portfolio starter")
+        LOOK_SET_TEXT(page.Root.CodeInput, "on loaded:")
+        show(page.Root.StudioPage)
+        hide(page.Root.HomePage)
+        hide(page.Root.TemplatesPage)
+        hide(page.Root.LearnPage)
+        LOOK_SET_TEXT(page.Root.ShareStatus, "Portfolio starter loaded. Edit the code, then make a share link.")
 
-    on pressed(page.TemplateLinkHub):
-        set_text(page.ProjectTitle, "Link hub starter")
-        set_text(page.CodeInput, "on loaded:")
-        show(page.StudioPage)
-        hide(page.HomePage)
-        hide(page.TemplatesPage)
-        hide(page.LearnPage)
-        set_text(page.ShareStatus, "Link hub starter loaded. Edit the code, then make a share link.")
+    on pressed(page.Root.TemplateLinkHub):
+        LOOK_SET_TEXT(page.Root.ProjectTitle, "Link hub starter")
+        LOOK_SET_TEXT(page.Root.CodeInput, "on loaded:")
+        show(page.Root.StudioPage)
+        hide(page.Root.HomePage)
+        hide(page.Root.TemplatesPage)
+        hide(page.Root.LearnPage)
+        LOOK_SET_TEXT(page.Root.ShareStatus, "Link hub starter loaded. Edit the code, then make a share link.")
 
     fn add_block(label):
         if eq(BLOCK_STACK, "Add a block from the palette to start building."):
             BLOCK_STACK = ""
         BLOCK_STACK = str_concat(BLOCK_STACK, "\n- {label}")
-        set_text(page.BlockStack, BLOCK_STACK)
-        set_text(page.PreviewBody, "Block added to the project stack.")
+        LOOK_SET_TEXT(page.Root.BlockStack, BLOCK_STACK)
+        LOOK_SET_TEXT(page.Root.PreviewBody, "Block added to the project stack.")
 
     fn show_view(view_name):
         CURRENT_VIEW = view_name
