@@ -1,0 +1,136 @@
+# VDS — Visual Development Studio for CatWeb
+# CatLang script; compile with: cpile --catui vds.catui vds.cat -o build/vds.json
+
+script "vds":
+    on loaded:
+        CURRENT_VIEW = "home"
+        BLOCK_STACK = "Add a block from the palette to start building."
+        USER_NAME = get_username()
+        set_text(page.WelcomeLabel, "Welcome to VDS, {USER_NAME}")
+        set_text(page.BlockStack, BLOCK_STACK)
+        hide(page.StudioPage)
+        hide(page.TemplatesPage)
+        hide(page.LearnPage)
+
+        # Shared projects arrive in the CatWeb URL as ?c=<CatLang text>.
+        SHARED_CODE = get_query("c")
+        if neq(SHARED_CODE, ""):
+            show(page.StudioPage)
+            hide(page.HomePage)
+            set_text(page.CodeInput, SHARED_CODE)
+            set_text(page.ProjectTitle, "Shared CatWeb project")
+            set_text(page.ShareStatus, "Loaded code from this VDS share link.")
+            CURRENT_VIEW = "studio"
+
+        # Remember a small local project counter using CatWeb cookies.
+        VISITS = get_cookie("vds_visits")
+        if not_exists(VISITS):
+            VISITS = 0
+        inc_cookie("vds_visits", 1)
+
+    on pressed(page.NavHome):
+        show(page.HomePage)
+        hide(page.StudioPage)
+        hide(page.TemplatesPage)
+        hide(page.LearnPage)
+        CURRENT_VIEW = "home"
+
+    on pressed(page.HomeStart):
+        hide(page.HomePage)
+        show(page.StudioPage)
+        CURRENT_VIEW = "studio"
+
+    on pressed(page.HomeTemplates):
+        hide(page.HomePage)
+        show(page.TemplatesPage)
+        CURRENT_VIEW = "templates"
+
+    on pressed(page.NavStudio):
+        hide(page.HomePage)
+        show(page.StudioPage)
+        hide(page.TemplatesPage)
+        hide(page.LearnPage)
+        CURRENT_VIEW = "studio"
+
+    on pressed(page.NavTemplates):
+        hide(page.HomePage)
+        hide(page.StudioPage)
+        show(page.TemplatesPage)
+        hide(page.LearnPage)
+        CURRENT_VIEW = "templates"
+
+    on pressed(page.NavLearn):
+        hide(page.HomePage)
+        hide(page.StudioPage)
+        hide(page.TemplatesPage)
+        show(page.LearnPage)
+        CURRENT_VIEW = "learn"
+
+    on pressed(page.AddEventBlock):
+        add_block("when website loaded")
+
+    on pressed(page.AddTextBlock):
+        add_block("set text to …")
+
+    on pressed(page.AddShowBlock):
+        add_block("make visible …")
+
+    on pressed(page.AddHideBlock):
+        add_block("make invisible …")
+
+    on pressed(page.AddIfBlock):
+        add_block("if … then")
+
+    on pressed(page.AddRepeatBlock):
+        add_block("repeat … times")
+
+    on pressed(page.ClearBlocks):
+        BLOCK_STACK = "Add a block from the palette to start building."
+        set_text(page.BlockStack, BLOCK_STACK)
+
+    on pressed(page.LoadCode):
+        SHARED_CODE = get_text(page.CodeInput)
+        if neq(SHARED_CODE, ""):
+            set_text(page.ShareStatus, "CatLang loaded into this project.")
+            set_text(page.PreviewTitle, "VDS project preview")
+            set_text(page.PreviewBody, "Your CatLang is ready to compile with Catpile and import into CatWeb.")
+        else:
+            set_text(page.ShareStatus, "Paste CatLang into the code field first.")
+
+    on pressed(page.MakeShareLink):
+        SHARED_CODE = get_text(page.CodeInput)
+        if neq(SHARED_CODE, ""):
+            SHARE_URL = "vds.rbx?c={SHARED_CODE}"
+            set_text(page.ShareLink, SHARE_URL)
+            set_text(page.ShareStatus, "Share URL prepared. Copy the text above into CatWeb.")
+        else:
+            set_text(page.ShareStatus, "Add code before making a share link.")
+
+    on pressed(page.TemplatePortfolio):
+        set_text(page.ProjectTitle, "Portfolio starter")
+        set_text(page.CodeInput, "on loaded: log(\\\"Welcome to my portfolio\\\")")
+        show(page.StudioPage)
+        hide(page.HomePage)
+        hide(page.TemplatesPage)
+        hide(page.LearnPage)
+        set_text(page.ShareStatus, "Portfolio starter loaded. Edit the code, then make a share link.")
+
+    on pressed(page.TemplateLinkHub):
+        set_text(page.ProjectTitle, "Link hub starter")
+        set_text(page.CodeInput, "on loaded: log(\\\"My links\\\")")
+        show(page.StudioPage)
+        hide(page.HomePage)
+        hide(page.TemplatesPage)
+        hide(page.LearnPage)
+        set_text(page.ShareStatus, "Link hub starter loaded. Edit the code, then make a share link.")
+
+    fn add_block(label):
+        if eq(BLOCK_STACK, "Add a block from the palette to start building."):
+            BLOCK_STACK = ""
+        BLOCK_STACK = str_concat(BLOCK_STACK, "\\n• {label}")
+        set_text(page.BlockStack, BLOCK_STACK)
+        set_text(page.PreviewBody, "Block added to the project stack.")
+
+    fn show_view(view_name):
+        CURRENT_VIEW = view_name
+        log("VDS view: {view_name}")
