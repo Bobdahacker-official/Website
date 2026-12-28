@@ -1,0 +1,613 @@
+page "VDS":
+    title = "VDS — Visual Development Studio"
+    description = "A CatWeb maker workspace for building, learning, and sharing CatLang projects."
+    background = "#10131d"
+
+    frame Root [globalid: "VDSRoot"]:
+        size = "{1,0},{1,0}"
+        bg = "#10131d"
+        clips_descendants = true
+
+        frame Header [globalid: "Header"]:
+            position = "{0,0},{0,0}"
+            size = "{1,0},{0,72}"
+            bg = "#171b27"
+            textlabel Brand [globalid: "Brand"]:
+                position = "{0,28},{0,18}"
+                size = "{0,210},{0,36}"
+                text = "vds / studio"
+                font = "GothamBold"
+                font_size = "25"
+                font_color = "#f5f7fa"
+            textlabel BrandMark [globalid: "BrandMark"]:
+                position = "{0,13},{0,23}"
+                size = "{0,7},{0,25}"
+                bg = "#9af0cc"
+            textbutton NavHome [globalid: "NavHome"]:
+                position = "{0,480},{0,17}"
+                size = "{0,78},{0,38}"
+                text = "Home"
+                font = "GothamMedium"
+                font_size = "14"
+                font_color = "#a9b2c4"
+                bg = "#171b27"
+            textbutton NavStudio [globalid: "NavStudio"]:
+                position = "{0,568},{0,17}"
+                size = "{0,82},{0,38}"
+                text = "Studio"
+                font = "GothamMedium"
+                font_size = "14"
+                font_color = "#a9f0cc"
+                bg = "#252e3b"
+                uicorner navStudioCorner:
+                    radius = "0,9"
+            textbutton NavTemplates [globalid: "NavTemplates"]:
+                position = "{0,658},{0,17}"
+                size = "{0,105},{0,38}"
+                text = "Starters"
+                font = "GothamMedium"
+                font_size = "14"
+                font_color = "#a9b2c4"
+                bg = "#171b27"
+            textbutton NavLearn [globalid: "NavLearn"]:
+                position = "{0,771},{0,17}"
+                size = "{0,80},{0,38}"
+                text = "Guide"
+                font = "GothamMedium"
+                font_size = "14"
+                font_color = "#a9b2c4"
+                bg = "#171b27"
+            frame ProfileChip [globalid: "ProfileChip"]:
+                position = "{1,-225},{0,14}"
+                size = "{0,198},{0,44}"
+                bg = "#202634"
+                uicorner profileCorner:
+                    radius = "0,12"
+                textlabel ProfileLabel [globalid: "ProfileLabel"]:
+                    position = "{0,12},{0,0}"
+                    size = "{1,-24},{1,0}"
+                    text = "CATWEB CREATOR"
+                    font = "GothamMedium"
+                    font_size = "12"
+                    font_color = "#dae0eb"
+                    align_x = "Center"
+                    align_y = "Center"
+
+        frame HomePage [globalid: "HomePage"]:
+            position = "{0,0},{0,72}"
+            size = "{1,0},{1,-72}"
+            bg = "#10131d"
+            textlabel Eyebrow [globalid: "Eyebrow"]:
+                position = "{0,54},{0,43}"
+                size = "{0,360},{0,24}"
+                text = "CATWEB, MADE CLEAR"
+                font = "GothamBold"
+                font_size = "13"
+                font_color = "#9af0cc"
+            textlabel HeroTitle [globalid: "HeroTitle"]:
+                position = "{0,50},{0,80}"
+                size = "{0,700},{0,88}"
+                text = "Build a better web."
+                font = "GothamBold"
+                font_size = "48"
+                font_color = "#f5f7fa"
+            textlabel HeroBody [globalid: "HeroBody"]:
+                position = "{0,54},{0,176}"
+                size = "{0,670},{0,70}"
+                text = "A calmer workspace for CatWeb creators. Start with a visual block palette, shape your CatLang, and take your project back into CatWeb."
+                font = "Gotham"
+                font_size = "17"
+                font_color = "#a9b2c4"
+                wrap = true
+            textlabel WelcomeLabel [globalid: "WelcomeLabel"]:
+                position = "{0,54},{0,253}"
+                size = "{0,550},{0,28}"
+                text = "Welcome to VDS"
+                font = "GothamMedium"
+                font_size = "15"
+                font_color = "#d8deea"
+            textbutton HomeStart [globalid: "HomeStart"]:
+                position = "{0,54},{0,302}"
+                size = "{0,158},{0,48}"
+                text = "Open studio"
+                font = "GothamBold"
+                font_size = "15"
+                font_color = "#10131d"
+                bg = "#9af0cc"
+                uicorner startCorner:
+                    radius = "0,11"
+            textbutton HomeTemplates [globalid: "HomeTemplates"]:
+                position = "{0,225},{0,302}"
+                size = "{0,168},{0,48}"
+                text = "Explore starters"
+                font = "GothamMedium"
+                font_size = "14"
+                font_color = "#edf0f5"
+                bg = "#252e3b"
+                uicorner templateCorner:
+                    radius = "0,11"
+
+            frame FeatureOneCard [globalid: "FeatureOneCard"]:
+                position = "{0,54},{0,402}"
+                size = "{0.29,-20},{0,132}"
+                bg = "#191f2c"
+                uicorner featureOneCorner:
+                    radius = "0,14"
+                uistroke featureOneStroke:
+                    stroke_color = "#2c3546"
+                    stroke_thickness = "1"
+                textlabel FeatureOne [globalid: "FeatureOne"]:
+                    position = "{0,18},{0,19}"
+                    size = "{1,-36},{0,29}"
+                    text = "01   Build with blocks"
+                    font = "GothamBold"
+                    font_size = "16"
+                    font_color = "#f3f5f9"
+                textlabel FeatureOneBody [globalid: "FeatureOneBody"]:
+                    position = "{0,18},{0,58}"
+                    size = "{1,-36},{0,58}"
+                    text = "Events, looks, and logic stay readable as your project grows."
+                    font = "Gotham"
+                    font_size = "14"
+                    font_color = "#a9b2c4"
+                    wrap = true
+
+            frame FeatureTwoCard [globalid: "FeatureTwoCard"]:
+                position = "{0.335,0},{0,402}"
+                size = "{0.29,-20},{0,132}"
+                bg = "#191f2c"
+                uicorner featureTwoCorner:
+                    radius = "0,14"
+                uistroke featureTwoStroke:
+                    stroke_color = "#2c3546"
+                    stroke_thickness = "1"
+                textlabel FeatureTwo [globalid: "FeatureTwo"]:
+                    position = "{0,18},{0,19}"
+                    size = "{1,-36},{0,29}"
+                    text = "02   Share a project"
+                    font = "GothamBold"
+                    font_size = "16"
+                    font_color = "#f3f5f9"
+                textlabel FeatureTwoBody [globalid: "FeatureTwoBody"]:
+                    position = "{0,18},{0,58}"
+                    size = "{1,-36},{0,58}"
+                    text = "Pass CatLang through a VDS link with the ?c= query parameter."
+                    font = "Gotham"
+                    font_size = "14"
+                    font_color = "#a9b2c4"
+                    wrap = true
+
+            frame FeatureThreeCard [globalid: "FeatureThreeCard"]:
+                position = "{0.67,0},{0,402}"
+                size = "{0.29,-20},{0,132}"
+                bg = "#191f2c"
+                uicorner featureThreeCorner:
+                    radius = "0,14"
+                uistroke featureThreeStroke:
+                    stroke_color = "#2c3546"
+                    stroke_thickness = "1"
+                textlabel FeatureThree [globalid: "FeatureThree"]:
+                    position = "{0,18},{0,19}"
+                    size = "{1,-36},{0,29}"
+                    text = "03   Learn Catpile"
+                    font = "GothamBold"
+                    font_size = "16"
+                    font_color = "#f3f5f9"
+                textlabel FeatureThreeBody [globalid: "FeatureThreeBody"]:
+                    position = "{0,18},{0,58}"
+                    size = "{1,-36},{0,58}"
+                    text = "Real CatLang syntax with the CatWeb actions you already use."
+                    font = "Gotham"
+                    font_size = "14"
+                    font_color = "#a9b2c4"
+                    wrap = true
+
+        frame StudioPage [globalid: "StudioPage"]:
+            position = "{0,0},{0,72}"
+            size = "{1,0},{1,-72}"
+            bg = "#10131d"
+            visible = false
+            textlabel StudioHeading [globalid: "StudioHeading"]:
+                position = "{0,24},{0,16}"
+                size = "{0,240},{0,36}"
+                text = "Studio"
+                font = "GothamBold"
+                font_size = "25"
+                font_color = "#f5f7fa"
+            textlabel ProjectTitle [globalid: "ProjectTitle"]:
+                position = "{0,26},{0,55}"
+                size = "{0,440},{0,28}"
+                text = "Untitled CatWeb project"
+                font = "Gotham"
+                font_size = "14"
+                font_color = "#a9b2c4"
+
+            frame PaletteCard [globalid: "PaletteCard"]:
+                position = "{0,22},{0,100}"
+                size = "{0,220},{1,-122}"
+                bg = "#191f2c"
+                uicorner paletteCorner:
+                    radius = "0,14"
+                textlabel PaletteTitle [globalid: "PaletteTitle"]:
+                    position = "{0,16},{0,16}"
+                    size = "{1,-32},{0,25}"
+                    text = "BLOCK PALETTE"
+                    font = "GothamBold"
+                    font_size = "12"
+                    font_color = "#8793a8"
+                textbutton AddEventBlock [globalid: "AddEventBlock"]:
+                    position = "{0,14},{0,53}"
+                    size = "{1,-28},{0,38}"
+                    text = "Events   /   When loaded"
+                    font = "GothamMedium"
+                    font_size = "13"
+                    font_color = "#e9edf3"
+                    bg = "#283445"
+                    uicorner eventCorner:
+                        radius = "0,8"
+                textbutton AddTextBlock [globalid: "AddTextBlock"]:
+                    position = "{0,14},{0,99}"
+                    size = "{1,-28},{0,38}"
+                    text = "Looks   /   Set text"
+                    font = "GothamMedium"
+                    font_size = "13"
+                    font_color = "#e9edf3"
+                    bg = "#26333a"
+                    uicorner textCorner:
+                        radius = "0,8"
+                textbutton AddShowBlock [globalid: "AddShowBlock"]:
+                    position = "{0,14},{0,145}"
+                    size = "{1,-28},{0,38}"
+                    text = "Looks   /   Show object"
+                    font = "GothamMedium"
+                    font_size = "13"
+                    font_color = "#e9edf3"
+                    bg = "#26333a"
+                    uicorner showCorner:
+                        radius = "0,8"
+                textbutton AddHideBlock [globalid: "AddHideBlock"]:
+                    position = "{0,14},{0,191}"
+                    size = "{1,-28},{0,38}"
+                    text = "Looks   /   Hide object"
+                    font = "GothamMedium"
+                    font_size = "13"
+                    font_color = "#e9edf3"
+                    bg = "#26333a"
+                    uicorner hideCorner:
+                        radius = "0,8"
+                textbutton AddIfBlock [globalid: "AddIfBlock"]:
+                    position = "{0,14},{0,237}"
+                    size = "{1,-28},{0,38}"
+                    text = "Logic   /   If condition"
+                    font = "GothamMedium"
+                    font_size = "13"
+                    font_color = "#e9edf3"
+                    bg = "#3a303d"
+                    uicorner ifCorner:
+                        radius = "0,8"
+                textbutton AddRepeatBlock [globalid: "AddRepeatBlock"]:
+                    position = "{0,14},{0,283}"
+                    size = "{1,-28},{0,38}"
+                    text = "Logic   /   Repeat"
+                    font = "GothamMedium"
+                    font_size = "13"
+                    font_color = "#e9edf3"
+                    bg = "#3a303d"
+                    uicorner repeatCorner:
+                        radius = "0,8"
+                textlabel PaletteNote [globalid: "PaletteNote"]:
+                    position = "{0,15},{1,-75}"
+                    size = "{1,-30},{0,56}"
+                    text = "Tap a block to add it to the script stack."
+                    font = "Gotham"
+                    font_size = "13"
+                    font_color = "#8793a8"
+                    wrap = true
+
+            frame StackCard [globalid: "StackCard"]:
+                position = "{0,258},{0,100}"
+                size = "{0.34,-12},{1,-122}"
+                bg = "#191f2c"
+                uicorner stackCorner:
+                    radius = "0,14"
+                textlabel StackTitle [globalid: "StackTitle"]:
+                    position = "{0,16},{0,16}"
+                    size = "{1,-32},{0,25}"
+                    text = "YOUR SCRIPT"
+                    font = "GothamBold"
+                    font_size = "12"
+                    font_color = "#8793a8"
+                textlabel BlockStack [globalid: "BlockStack"]:
+                    position = "{0,16},{0,53}"
+                    size = "{1,-32},{0.58,0}"
+                    text = "Add a block from the palette to start building."
+                    font = "GothamMedium"
+                    font_size = "15"
+                    font_color = "#e5eaf2"
+                    wrap = true
+                    align_y = "Top"
+                textbutton ClearBlocks [globalid: "ClearBlocks"]:
+                    position = "{1,-112},{1,-51}"
+                    size = "{0,96},{0,34}"
+                    text = "Clear stack"
+                    font = "GothamMedium"
+                    font_size = "12"
+                    font_color = "#c1cada"
+                    bg = "#252e3b"
+                    uicorner clearCorner:
+                        radius = "0,8"
+
+            frame CodeCard [globalid: "CodeCard"]:
+                position = "{0.36,252},{0,100}"
+                size = "{0.64,-276},{1,-122}"
+                bg = "#191f2c"
+                uicorner codeCorner:
+                    radius = "0,14"
+                textlabel CodeTitle [globalid: "CodeTitle"]:
+                    position = "{0,16},{0,16}"
+                    size = "{0.55,0},{0,25}"
+                    text = "CATLANG SOURCE"
+                    font = "GothamBold"
+                    font_size = "12"
+                    font_color = "#8793a8"
+                textlabel PreviewTag [globalid: "PreviewTag"]:
+                    position = "{0.68,0},{0,16}"
+                    size = "{0.32,-16},{0,25}"
+                    text = "CATWEB PREVIEW"
+                    font = "GothamBold"
+                    font_size = "12"
+                    font_color = "#9af0cc"
+                    align_x = "Right"
+                textbox CodeInput [globalid: "CodeInput"]:
+                    position = "{0,16},{0,52}"
+                    size = "{1,-32},{0.47,-60}"
+                    text = "script \"starter\":\non loaded:\n    log(\"Hello from VDS\")"
+                    font = "Code"
+                    font_size = "14"
+                    font_color = "#e4f2ec"
+                    bg = "#111722"
+                    multiline = true
+                    clear_on_focus = false
+                    uicorner inputCorner:
+                        radius = "0,10"
+                    uistroke inputStroke:
+                        stroke_color = "#303b4d"
+                        stroke_thickness = "1"
+                textbutton LoadCode [globalid: "LoadCode"]:
+                    position = "{0,16},{0.47,2}"
+                    size = "{0,104},{0,38}"
+                    text = "Refresh"
+                    font = "GothamMedium"
+                    font_size = "13"
+                    font_color = "#e9edf3"
+                    bg = "#252e3b"
+                    uicorner refreshCorner:
+                        radius = "0,8"
+                textbutton MakeShareLink [globalid: "MakeShareLink"]:
+                    position = "{0,130},{0.47,2}"
+                    size = "{0,138},{0,38}"
+                    text = "Create link"
+                    font = "GothamBold"
+                    font_size = "13"
+                    font_color = "#10131d"
+                    bg = "#9af0cc"
+                    uicorner shareCorner:
+                        radius = "0,8"
+                textlabel ShareStatus [globalid: "ShareStatus"]:
+                    position = "{0,16},{0.47,48}"
+                    size = "{1,-32},{0,24}"
+                    text = "Add blocks or paste CatLang to begin."
+                    font = "Gotham"
+                    font_size = "12"
+                    font_color = "#a9b2c4"
+                textlabel ShareLink [globalid: "ShareLink"]:
+                    position = "{0,16},{0.47,76}"
+                    size = "{1,-32},{0,38}"
+                    text = "vds.rbx?c=..."
+                    font = "GothamMedium"
+                    font_size = "13"
+                    font_color = "#9af0cc"
+                    bg = "#111722"
+                    uicorner linkCorner:
+                        radius = "0,8"
+                textlabel PreviewTitle [globalid: "PreviewTitle"]:
+                    position = "{0,16},{0.47,126}"
+                    size = "{1,-32},{0,27}"
+                    text = "Your CatWeb page"
+                    font = "GothamBold"
+                    font_size = "17"
+                    font_color = "#f5f7fa"
+                textlabel PreviewBody [globalid: "PreviewBody"]:
+                    position = "{0,16},{0.47,157}"
+                    size = "{1,-32},{0.62,-174}"
+                    text = "Your project preview appears here. Compile your CatLang with Catpile, then import the resulting JSON into CatWeb."
+                    font = "Gotham"
+                    font_size = "14"
+                    font_color = "#a9b2c4"
+                    wrap = true
+
+        frame TemplatesPage [globalid: "TemplatesPage"]:
+            position = "{0,0},{0,72}"
+            size = "{1,0},{1,-72}"
+            bg = "#10131d"
+            visible = false
+            textlabel TemplatesHeading [globalid: "TemplatesHeading"]:
+                position = "{0,44},{0,34}"
+                size = "{0,550},{0,54}"
+                text = "Start with a good shape."
+                font = "GothamBold"
+                font_size = "31"
+                font_color = "#f5f7fa"
+            textlabel TemplatesIntro [globalid: "TemplatesIntro"]:
+                position = "{0,46},{0,91}"
+                size = "{0,620},{0,32}"
+                text = "Pick a foundation, then make it yours in Studio."
+                font = "Gotham"
+                font_size = "15"
+                font_color = "#a9b2c4"
+            frame PortfolioCard [globalid: "PortfolioCard"]:
+                position = "{0,46},{0,150}"
+                size = "{0,0.42},{0,220}"
+                bg = "#191f2c"
+                uicorner portfolioCorner:
+                    radius = "0,16"
+                uistroke portfolioStroke:
+                    stroke_color = "#2c3546"
+                    stroke_thickness = "1"
+                textlabel PortfolioIcon [globalid: "PortfolioIcon"]:
+                    position = "{0,22},{0,20}"
+                    size = "{0,52},{0,52}"
+                    text = "01"
+                    font = "GothamBold"
+                    font_size = "22"
+                    font_color = "#10131d"
+                    bg = "#9af0cc"
+                    align_x = "Center"
+                    align_y = "Center"
+                    uicorner portfolioIconCorner:
+                        radius = "0,13"
+                textlabel PortfolioTitle [globalid: "PortfolioTitle"]:
+                    position = "{0,22},{0,91}"
+                    size = "{1,-44},{0,34}"
+                    text = "Creator portfolio"
+                    font = "GothamBold"
+                    font_size = "20"
+                    font_color = "#f5f7fa"
+                textlabel PortfolioBody [globalid: "PortfolioBody"]:
+                    position = "{0,22},{0,130}"
+                    size = "{1,-44},{0,48}"
+                    text = "A personal page with a simple introduction and contact action."
+                    font = "Gotham"
+                    font_size = "14"
+                    font_color = "#a9b2c4"
+                    wrap = true
+                textbutton TemplatePortfolio [globalid: "TemplatePortfolio"]:
+                    position = "{1,-165},{1,-57}"
+                    size = "{0,143},{0,39}"
+                    text = "Use starter"
+                    font = "GothamBold"
+                    font_size = "13"
+                    font_color = "#10131d"
+                    bg = "#9af0cc"
+                    uicorner portfolioButtonCorner:
+                        radius = "0,8"
+            frame LinkHubCard [globalid: "LinkHubCard"]:
+                position = "{0.52,0},{0,150}"
+                size = "{0,440},{0,220}"
+                bg = "#191f2c"
+                uicorner linkHubCorner:
+                    radius = "0,16"
+                uistroke linkHubStroke:
+                    stroke_color = "#2c3546"
+                    stroke_thickness = "1"
+                textlabel LinkHubIcon [globalid: "LinkHubIcon"]:
+                    position = "{0,22},{0,20}"
+                    size = "{0,52},{0,52}"
+                    text = "02"
+                    font = "GothamBold"
+                    font_size = "22"
+                    font_color = "#10131d"
+                    bg = "#aebdff"
+                    align_x = "Center"
+                    align_y = "Center"
+                    uicorner linkHubIconCorner:
+                        radius = "0,13"
+                textlabel LinkHubTitle [globalid: "LinkHubTitle"]:
+                    position = "{0,22},{0,91}"
+                    size = "{1,-44},{0,34}"
+                    text = "Creator link hub"
+                    font = "GothamBold"
+                    font_size = "20"
+                    font_color = "#f5f7fa"
+                textlabel LinkHubBody [globalid: "LinkHubBody"]:
+                    position = "{0,22},{0,130}"
+                    size = "{1,-44},{0,48}"
+                    text = "A neat starting point for links, updates, and an about panel."
+                    font = "Gotham"
+                    font_size = "14"
+                    font_color = "#a9b2c4"
+                    wrap = true
+                textbutton TemplateLinkHub [globalid: "TemplateLinkHub"]:
+                    position = "{1,-165},{1,-57}"
+                    size = "{0,143},{0,39}"
+                    text = "Use starter"
+                    font = "GothamBold"
+                    font_size = "13"
+                    font_color = "#10131d"
+                    bg = "#aebdff"
+                    uicorner linkHubButtonCorner:
+                        radius = "0,8"
+            textlabel TemplateNote [globalid: "TemplateNote"]:
+                position = "{0,46},{1,-54}"
+                size = "{0,750},{0,26}"
+                text = "Starters use CatLang syntax and can be compiled with Catpile."
+                font = "Gotham"
+                font_size = "13"
+                font_color = "#8793a8"
+
+        frame LearnPage [globalid: "LearnPage"]:
+            position = "{0,0},{0,72}"
+            size = "{1,0},{1,-72}"
+            bg = "#10131d"
+            visible = false
+            textlabel LearnHeading [globalid: "LearnHeading"]:
+                position = "{0,44},{0,34}"
+                size = "{0,600},{0,54}"
+                text = "Catpile, in a minute."
+                font = "GothamBold"
+                font_size = "31"
+                font_color = "#f5f7fa"
+            frame LearnCard [globalid: "LearnCard"]:
+                position = "{0,46},{0,111}"
+                size = "{0,750},{0,312}"
+                bg = "#191f2c"
+                uicorner learnCorner:
+                    radius = "0,16"
+                uistroke learnStroke:
+                    stroke_color = "#2c3546"
+                    stroke_thickness = "1"
+                textlabel LearnEvents [globalid: "LearnEvents"]:
+                    position = "{0,22},{0,22}"
+                    size = "{1,-44},{0,42}"
+                    text = "EVENTS    on loaded:    on pressed(page.Button):"
+                    font = "GothamMedium"
+                    font_size = "15"
+                    font_color = "#9af0cc"
+                textlabel LearnLooks [globalid: "LearnLooks"]:
+                    position = "{0,22},{0,82}"
+                    size = "{1,-44},{0,42}"
+                    text = "LOOKS      show(target)    hide(target)    set_text(target, text)"
+                    font = "GothamMedium"
+                    font_size = "15"
+                    font_color = "#aebdff"
+                textlabel LearnLogic [globalid: "LearnLogic"]:
+                    position = "{0,22},{0,142}"
+                    size = "{1,-44},{0,42}"
+                    text = "LOGIC      if eq(a, b):    repeat(4):    foreach(items):"
+                    font = "GothamMedium"
+                    font_size = "15"
+                    font_color = "#e6b5ed"
+                textlabel LearnVars [globalid: "LearnVars"]:
+                    position = "{0,22},{0,202}"
+                    size = "{1,-44},{0,42}"
+                    text = "STATE      count = 0    inc(count, 1)    l_temp = local"
+                    font = "GothamMedium"
+                    font_size = "15"
+                    font_color = "#ffd18c"
+                textlabel LearnShare [globalid: "LearnShare"]:
+                    position = "{0,22},{0,262}"
+                    size = "{1,-44},{0,36}"
+                    text = "SHARE      get_query(\"c\") reads the c parameter from the URL."
+                    font = "GothamMedium"
+                    font_size = "14"
+                    font_color = "#edf0f5"
+            textlabel LearnTip [globalid: "LearnTip"]:
+                position = "{0,46},{0,451}"
+                size = "{0,820},{0,30}"
+                text = "Compile:  cpile --catui vds.catui vds.cat -o build/vds.json"
+                font = "Gotham"
+                font_size = "13"
+                font_color = "#8793a8"
+
+    script vds:
+        source = "vds.cat"
