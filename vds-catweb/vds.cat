@@ -1,4 +1,4 @@
-# VDS â Visual Development Studio for CatWeb
+# VDS - Visual Development Studio for CatWeb
 # CatLang script; compile with: cpile --catui vds.catui vds.cat -o build/vds.json
 
 script "vds":
