@@ -1,0 +1,11 @@
+{
+  "taste": "indent",
+  "optimization": 1,
+  "pages": [
+    {
+      "name": "vds",
+      "catui": "vds.catui",
+      "output": "build/vds.json"
+    }
+  ]
+}
