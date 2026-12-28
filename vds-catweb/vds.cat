@@ -108,7 +108,7 @@ script "vds":
 
     on pressed(page.TemplatePortfolio):
         set_text(page.ProjectTitle, "Portfolio starter")
-        set_text(page.CodeInput, "on loaded: log(\"Welcome to my portfolio\")")
+        set_text(page.CodeInput, "on loaded:")
         show(page.StudioPage)
         hide(page.HomePage)
         hide(page.TemplatesPage)
@@ -117,7 +117,7 @@ script "vds":
 
     on pressed(page.TemplateLinkHub):
         set_text(page.ProjectTitle, "Link hub starter")
-        set_text(page.CodeInput, "on loaded: log(\"My links\")")
+        set_text(page.CodeInput, "on loaded:")
         show(page.StudioPage)
         hide(page.HomePage)
         hide(page.TemplatesPage)
