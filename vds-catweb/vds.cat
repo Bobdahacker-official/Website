@@ -1,14 +1,16 @@
-# VDS — Visual Development Studio for CatWeb
+# VDS â Visual Development Studio for CatWeb
 # CatLang script; compile with: cpile --catui vds.catui vds.cat -o build/vds.json
 
 script "vds":
     on loaded:
         CURRENT_VIEW = "home"
         BLOCK_STACK = "Add a block from the palette to start building."
+        PROJECT_SOURCE = "script \"starter\":\n    on loaded:\n        log(\"Hello from VDS\")"
         USER_NAME = getUsername()
         LOOK_SET_TEXT(page.Root.WelcomeLabel, "Welcome to VDS, {USER_NAME}")
         LOOK_SET_TEXT(page.Root.ProfileLabel, USER_NAME)
         LOOK_SET_TEXT(page.Root.BlockStack, BLOCK_STACK)
+        LOOK_SET_TEXT(page.Root.CodeInput, PROJECT_SOURCE)
         hide(page.Root.StudioPage)
         hide(page.Root.TemplatesPage)
         hide(page.Root.LearnPage)
@@ -68,22 +70,22 @@ script "vds":
         CURRENT_VIEW = "learn"
 
     on pressed(page.Root.AddEventBlock):
-        func_run("add_block", "when website loaded")
+        func_run("add_block", "when website loaded", "log(\\\"Page loaded\\\")")
 
     on pressed(page.Root.AddTextBlock):
-        func_run("add_block", "set text to ...")
+        func_run("add_block", "set text to ...", "LOOK_SET_TEXT(page.Root.PreviewBody, \\\"Hello from my site\\\")")
 
     on pressed(page.Root.AddShowBlock):
-        func_run("add_block", "make visible ...")
+        func_run("add_block", "make visible ...", "show(page.Root.PreviewBody)")
 
     on pressed(page.Root.AddHideBlock):
-        func_run("add_block", "make invisible ...")
+        func_run("add_block", "make invisible ...", "hide(page.Root.PreviewBody)")
 
     on pressed(page.Root.AddIfBlock):
-        func_run("add_block", "if ... then")
+        func_run("add_block", "if condition ...", "if exists(SHARED_CODE):")
 
     on pressed(page.Root.AddRepeatBlock):
-        func_run("add_block", "repeat ... times")
+        func_run("add_block", "repeat ... times", "repeat(2):")
 
     on pressed(page.Root.ClearBlocks):
         BLOCK_STACK = "Add a block from the palette to start building."
@@ -125,12 +127,15 @@ script "vds":
         hide(page.Root.LearnPage)
         LOOK_SET_TEXT(page.Root.ShareStatus, "Link hub starter loaded. Edit the code, then make a share link.")
 
-    fn add_block(label):
+    fn add_block(label, action_text):
         if eq(BLOCK_STACK, "Add a block from the palette to start building."):
             BLOCK_STACK = ""
         BLOCK_STACK = str_concat(BLOCK_STACK, "\n- {label}")
+        PROJECT_SOURCE = INPUT_GET_TEXT(page.Root.CodeInput)
+        PROJECT_SOURCE = str_concat(PROJECT_SOURCE, "\n        {action_text}")
         LOOK_SET_TEXT(page.Root.BlockStack, BLOCK_STACK)
-        LOOK_SET_TEXT(page.Root.PreviewBody, "Block added to the project stack.")
+        LOOK_SET_TEXT(page.Root.CodeInput, PROJECT_SOURCE)
+        LOOK_SET_TEXT(page.Root.PreviewBody, "Block added to the CatLang source.")
 
     fn show_view(view_name):
         CURRENT_VIEW = view_name
